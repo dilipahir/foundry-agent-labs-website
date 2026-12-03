@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#05070f" />
+<meta name="description" content="Foundry Agent Labs provides monday.com workflow setup, automation, admin configuration and ongoing support, plus MCP integrations and agentic workflow building. We are also developing AURA OS, an AI agent orchestration platform." />
+<title>Foundry Agent Labs | monday.com Automation, MCP & Agentic Workflows</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#05070f;--bg2:#0a0f1f;--ink:#eef3ff;--muted:#9aa7c2;--dim:#6b7896;
+  --line:rgba(148,170,220,.14);--line2:rgba(148,170,220,.26);
+  --aqua:#5ef0d2;--blue:#7d9bff;--violet:#b18cff;
+  --glass:rgba(16,24,44,.55);
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:4px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--aqua);color:#04131a;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:12px}
+
+/* Ambient background */
+.bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg-fx::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(40% 35% at 78% 8%,rgba(125,155,255,.22),transparent 70%),
+  radial-gradient(35% 30% at 10% 30%,rgba(94,240,210,.12),transparent 70%),
+  radial-gradient(40% 40% at 60% 100%,rgba(177,140,255,.12),transparent 70%)}
+.bg-fx::after{content:"";position:absolute;inset:-50%;background-image:
+  linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;transform:perspective(900px) rotateX(62deg) translateY(28%);
+  mask-image:radial-gradient(60% 50% at 50% 60%,#000 20%,transparent 75%);opacity:.5}
+
+/* Nav */
+header.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);background:rgba(5,7,15,.6);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:18px;height:68px}
+.brand{display:flex;gap:11px;align-items:center;font-weight:750;letter-spacing:.01em}
+.mark{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#04131a;font-weight:900;
+  background:linear-gradient(135deg,var(--aqua),var(--blue) 60%,var(--violet));box-shadow:0 0 24px rgba(94,240,210,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+.navlinks{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+.navlinks a{padding:8px 12px;border-radius:9px;transition:color .2s,background .2s}
+.navlinks a:hover{color:#fff;background:rgba(255,255,255,.05)}
+.navlinks .cta{color:#04131a;background:var(--aqua);font-weight:650;margin-left:6px}
+.navlinks .cta:hover{background:#86f5df;color:#04131a}
+.menu-btn{display:none;background:none;border:1px solid var(--line2);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:12px;padding:13px 20px;font-weight:650;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s;background:rgba(255,255,255,.03)}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.06)}
+.btn.primary{color:#04131a;border-color:transparent;background:linear-gradient(135deg,var(--aqua),#8df7e3);box-shadow:0 10px 30px -8px rgba(94,240,210,.55)}
+.btn.primary:hover{box-shadow:0 16px 40px -8px rgba(94,240,210,.7)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;min-height:calc(100vh - 68px);padding:60px 0 40px}
+.pill{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;color:#cfe0f5;padding:7px 14px 7px 10px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.03)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 12px var(--aqua);animation:pulse 2.2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(42px,6.2vw,78px);line-height:1.03;letter-spacing:-.045em;margin:22px 0 20px;font-weight:800}
+.grad{background:linear-gradient(95deg,var(--aqua),var(--blue) 50%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16.5px,1.6vw,19.5px);color:var(--muted);max-width:580px;margin:0 0 30px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;font-size:13px;color:var(--dim)}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust i{width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block}
+
+.stage3d{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center;perspective:1200px}
+#orb{position:absolute;inset:0;width:100%;height:100%}
+.float{position:absolute;padding:14px 16px;border-radius:14px;background:var(--glass);border:1px solid var(--line2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:13px;box-shadow:0 20px 50px -20px rgba(0,0,0,.7);animation:bob 6s ease-in-out infinite}
+.float b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--aqua);margin-bottom:4px}
+.float small{color:var(--muted)}
+.f1{top:12%;left:-2%;animation-delay:-1s}
+.f2{bottom:16%;right:-3%;animation-delay:-3s}
+.f3{bottom:4%;left:8%;animation-delay:-4.5s}
+.f3 .ok{color:var(--aqua)}
+@keyframes bob{0%,100%{transform:translateY(0) rotateX(6deg) rotateY(-8deg)}50%{transform:translateY(-12px) rotateX(6deg) rotateY(-8deg)}}
+
+/* Sections */
+section{padding:110px 0;position:relative}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua)}
+h2{font-size:clamp(30px,4.2vw,50px);letter-spacing:-.04em;line-height:1.1;margin:14px 0 16px;font-weight:780}
+.sub{color:var(--muted);max-width:660px;margin:0 0 46px;font-size:17px}
+h3{font-size:19px;margin:0 0 8px;letter-spacing:-.01em}
+.center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+
+/* 3D cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;perspective:1400px}
+.card{position:relative;border-radius:var(--r);padding:28px;min-height:210px;background:linear-gradient(160deg,rgba(30,44,78,.65),rgba(12,18,34,.75));border:1px solid var(--line);
+  transform-style:preserve-3d;transition:transform .25s ease-out,border-color .3s,box-shadow .3s;will-change:transform;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(94,240,210,.13),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:rgba(94,240,210,.4);box-shadow:0 30px 60px -25px rgba(0,0,0,.8),0 0 0 1px rgba(94,240,210,.1)}
+.card:hover::before{opacity:1}
+.card > *{transform:translateZ(30px)}
+.card p{color:var(--muted);font-size:15px;margin:0}
+.num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--dim);letter-spacing:.08em}
+.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin:14px 0 18px;
+  background:linear-gradient(135deg,rgba(94,240,210,.18),rgba(125,155,255,.14));border:1px solid rgba(94,240,210,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 10px 25px -10px rgba(94,240,210,.5)}
+.ico svg{width:24px;height:24px;stroke:var(--aqua);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tag{display:inline-flex;gap:6px;align-items:center;font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--aqua);margin-bottom:12px}
+.status{position:absolute;top:22px;right:22px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);background:rgba(0,0,0,.25)}
+.status.dev{color:#ffd88a;border-color:rgba(255,216,138,.3)}
+.status.live{color:#7ff5c4;border-color:rgba(127,245,196,.35);background:rgba(94,240,210,.06)}
+.svc-foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:28px;padding:20px 24px;border-radius:16px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.svc-foot p{margin:0;color:var(--muted);font-size:15px}
+.status.plan{color:#b9c8ff;border-color:rgba(185,200,255,.3)}
+.note{font-size:12.5px;color:var(--dim);margin-top:26px;max-width:860px}
+
+/* Use cases */
+.uc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.uc-item{padding:24px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02);transition:background .25s,border-color .25s,transform .25s}
+.uc-item:hover{background:rgba(94,240,210,.04);border-color:rgba(94,240,210,.3);transform:translateY(-4px)}
+.uc-item h3{font-size:17px;display:flex;gap:10px;align-items:center}
+.uc-item h3::before{content:"";width:8px;height:8px;border-radius:2px;background:linear-gradient(135deg,var(--aqua),var(--blue));transform:rotate(45deg);flex:none}
+.uc-item p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* Architecture 3D stack */
+.arch{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+.stack{position:relative;height:440px;perspective:1300px}
+.stack-inner{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg);animation:spin 14s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotateX(54deg) rotateZ(-26deg)}}
+.layer{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:24px;border:1px solid rgba(94,240,210,.35);
+  background:linear-gradient(135deg,rgba(94,240,210,.12),rgba(125,155,255,.08));box-shadow:0 0 40px -10px rgba(94,240,210,.4),inset 0 0 40px rgba(125,155,255,.08);
+  display:flex;align-items:flex-end;justify-content:flex-start;padding:18px;transform-style:preserve-3d}
+.layer span{font-weight:750;font-size:15px;letter-spacing:.04em;color:#e8fffa;text-shadow:0 0 12px rgba(94,240,210,.6)}
+.layer em{font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--muted);position:absolute;top:16px;left:18px}
+.l1{transform:translateZ(0)}
+.l2{transform:translateZ(70px);border-color:rgba(125,155,255,.4)}
+.l3{transform:translateZ(140px);border-color:rgba(177,140,255,.4)}
+.l4{transform:translateZ(210px);border-color:rgba(255,216,138,.45);background:linear-gradient(135deg,rgba(255,216,138,.12),rgba(177,140,255,.08))}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.steps b{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px;background:rgba(94,240,210,.1);color:var(--aqua);border:1px solid rgba(94,240,210,.25)}
+.steps h3{font-size:16px;margin:2px 0 2px}
+.steps p{margin:0;color:var(--muted);font-size:14px}
+.state{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,216,138,.3);color:#ffe1a3;border-radius:999px;font-size:12.5px;padding:7px 14px;margin:24px 0 10px;background:rgba(255,216,138,.05)}
+.fine{font-size:13px;color:var(--dim)}
+
+/* CTA */
+.cta-box{position:relative;border-radius:28px;padding:64px 56px;overflow:hidden;border:1px solid var(--line2);
+  background:radial-gradient(60% 120% at 100% 0%,rgba(125,155,255,.25),transparent 60%),radial-gradient(50% 100% at 0% 100%,rgba(94,240,210,.18),transparent 60%),linear-gradient(160deg,#0e1730,#080c19);
+  display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+.cta-box .sub{margin-bottom:0}
+.contact-card{padding:28px;border-radius:18px;background:rgba(5,7,15,.55);border:1px solid var(--line2);backdrop-filter:blur(10px)}
+.contact-card .btn{width:100%;justify-content:center;margin:14px 0 14px}
+
+.email-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin:0 0 14px;border-radius:12px;border:1px dashed var(--line2);background:rgba(255,255,255,.03)}
+.email-text{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;color:var(--ink);user-select:all;word-break:break-all}
+.copy-btn{flex:none;font:inherit;font-size:13px;font-weight:650;color:var(--aqua);background:rgba(94,240,210,.08);border:1px solid rgba(94,240,210,.3);border-radius:8px;padding:6px 12px;cursor:pointer}
+.copy-btn:hover{background:rgba(94,240,210,.16)}
+footer a{color:var(--muted)}footer a:hover{color:var(--aqua)}
+footer{padding:36px 0 50px;color:var(--dim);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:48px}
+  .stage3d{max-width:440px;order:-1}
+  .grid,.uc{grid-template-columns:1fr 1fr}
+  .arch,.cta-box{grid-template-columns:1fr}
+  .stack{height:360px}
+  .cta-box{padding:40px 28px}
+}
+@media (max-width:680px){
+  .menu-btn{display:block}
+  .navlinks{position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;padding:12px 20px 20px;background:rgba(5,7,15,.96);border-bottom:1px solid var(--line);display:none}
+  .navlinks.open{display:flex}
+  .navlinks .cta{margin:6px 0 0;text-align:center}
+  .grid,.uc{grid-template-columns:1fr}
+  section{padding:76px 0}
+  .f1{left:0}.f2{right:0}
+  .layer{width:200px;height:200px;margin:-100px 0 0 -100px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg-fx" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <nav aria-label="Primary">
+      <a href="#top" class="brand" aria-label="Foundry Agent Labs home"><span class="mark">F</span>Foundry Agent Labs</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+      <div class="navlinks" id="navlinks">
+        <a href="#services">Services</a>
+        <a href="#platform">AURA OS</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#use-cases">Use cases</a>
+        <a href="#approach">Architecture</a>
+        <a href="#contact" class="cta">Talk to us</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap" id="top">
+    <section class="hero" style="padding-top:60px">
+      <div>
+        <div class="pill"><span class="dot"></span>monday.com · MCP · Agentic workflows · Ontario, Canada</div>
+        <h1>Automate the busywork.<br/><span class="grad">Put AI agents to work.</span></h1>
+        <p class="lead">Foundry Agent Labs specializes in monday.com workflow setup, automation, admin configuration and ongoing support, plus MCP integrations and agentic workflow building. We are also developing AURA OS, our own platform for orchestrating AI agents with human approval where it matters.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:founder@foundryagentlabs.com?subject=monday.com%20%2F%20automation%20project">Start a project →</a>
+          <a class="btn" href="#services">See our services</a>
+        </div>
+        <div class="trust">
+          <span><i></i>monday.com setup &amp; support</span>
+          <span><i></i>MCP &amp; API integrations</span>
+          <span><i></i>Human-in-the-loop AI agents</span>
+        </div>
+      </div>
+
+      <div class="stage3d" aria-hidden="true">
+        <canvas id="orb"></canvas>
+        <div class="float f1"><b>Planner</b>Goal → 4 tasks<br/><small>2 need approval</small></div>
+        <div class="float f2"><b>Review</b>Awaiting sign-off<br/><small>Draft follow-up email</small></div>
+        <div class="float f3"><span class="ok">●</span> Trace recorded <small>· concept preview</small></div>
+      </div>
+    </section>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">Services · available now</div>
+        <h2>monday.com experts.<br/><span class="grad">Agentic workflow builders.</span></h2>
+        <p class="sub">We design, build and run the workflows your team depends on, from a clean monday.com setup to AI agents connected through MCP and APIs.</p>
+      </div>
+      <div class="grid">
+        <article class="card tilt reveal"><span class="status live">Available</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></div>
+          <div class="tag">monday.com</div><h3>Workflow setup</h3>
+          <p>Boards, groups, columns, views and dashboards designed around how your team actually works, not a generic template.</p></article>
+        <article class="card tilt reveal"><span class="status live">Available</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></div>
+          <div class="tag">monday.com</div><h3>Automation</h3>
+          <p>Automation recipes for status changes, assignments, notifications, due dates and hand-offs, so routine updates happen on their own.</p></article>
+        <article class="card tilt reveal"><span class="status live">Available</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
+          <div class="tag">monday.com</div><h3>Admin configuration</h3>
+          <p>Account structure, workspaces, user roles, permissions and governance set up cleanly so the account stays secure and easy to manage as you grow.</p></article>
+        <article class="card tilt reveal"><span class="status live">Available</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></div>
+          <div class="tag">monday.com</div><h3>Ongoing support</h3>
+          <p>A dedicated partner for fixes, changes, new boards and automations, and help for your team as processes evolve.</p></article>
+        <article class="card tilt reveal"><span class="status live">Available</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 7H6a3 3 0 0 0 0 6h3M15 7h3a3 3 0 0 1 0 6h-3M8 10h8"/><path d="M12 15v5"/></svg></div>
+          <div class="tag">MCP &amp; integrations</div><h3>Connect your tools</h3>
+          <p>MCP servers, APIs and webhooks that link monday.com, your CRM, email and other systems, with scoped credentials and clear data boundaries.</p></article>
+        <article class="card tilt reveal"><span class="status live">Available</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 15.5h6"/></svg></div>
+          <div class="tag">Agentic AI</div><h3>Agentic workflow building</h3>
+          <p>AI agents that plan, use approved tools and hand sensitive decisions to a person, built into your existing workflows.</p></article>
+      </div>
+      <div class="svc-foot reveal">
+        <p>Not sure where to start? Tell us what your team does by hand today and we'll suggest what to automate first.</p>
+        <a class="btn primary" href="mailto:founder@foundryagentlabs.com?subject=monday.com%20%2F%20automation%20project">Book a free consult →</a>
+      </div>
+      <p class="note">monday.com is a trademark of monday.com Ltd. Foundry Agent Labs is an independent service provider and is not affiliated with or endorsed by monday.com.</p>
+    </div>
+  </section>
+
+  <section id="platform">
+    <div class="wrap">
+      <div class="center reveal">
+        <div class="eyebrow">Our product · AURA OS · in development</div>
+        <h2>From intention to <span class="grad">accountable execution.</span></h2>
+        <p class="sub">A practical architecture for orchestrating AI-assisted operations rather than relying on untracked agent actions.</p>
+      </div>
+      <div class="grid">
+        <article class="card tilt reveal">
+          <div class="num">01 / PLAN</div>
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6 16.5M12 11.5l6 5"/></svg></div>
+          <h3>Goal decomposition</h3>
+          <p>Translate high-level objectives into structured tasks and decision points.</p>
+        </article>
+        <article class="card tilt reveal">
+          <div class="num">02 / EXECUTE</div>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 12h10M10 6l6 6-6 6"/><rect x="17" y="4" width="3" height="16" rx="1"/></svg></div>
+          <h3>Tool-driven workflows</h3>
+          <p>Coordinate agent and deterministic workflows through explicit tool interfaces.</p>
+        </article>
+        <article class="card tilt reveal">
+          <div class="num">03 / GOVERN</div>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
+          <h3>Review and traceability</h3>
+          <p>Design for approvals, control boundaries, and auditable execution records.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="capabilities">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">Platform capabilities · product roadmap</div>
+        <h2>One workspace for workflows<br/>and <span class="grad">AI agents.</span></h2>
+        <p class="sub">The AURA OS vision combines a familiar workflow-builder experience with agentic reasoning, connected business systems, and explicit oversight. The capabilities below are proposed or in development, not a list of generally available features.</p>
+      </div>
+      <div class="grid">
+        <article class="card tilt reveal"><span class="status dev">In development</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h11M4 12h7M4 17h11"/><path d="m17 10 3 2-3 2"/></svg></div>
+          <div class="tag">Workflow automation</div><h3>Automate repeatable work</h3>
+          <p>Design event-based workflows for intake, assignment, follow-ups, notifications, document handling, and multi-step operations.</p></article>
+        <article class="card tilt reveal"><span class="status dev">In development</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 15.5h6"/></svg></div>
+          <div class="tag">Agentic AI</div><h3>Specialized AI agents</h3>
+          <p>Explore task-focused agents that can plan, use approved tools, share context, and escalate decisions instead of acting without supervision.</p></article>
+        <article class="card tilt reveal"><span class="status plan">Planned</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></div>
+          <div class="tag">Visual experience</div><h3>Board-style workflow builder</h3>
+          <p>Envision triggers, stages, owners, rules, and automations in a visual workflow editor familiar to users of tools such as monday.com.</p></article>
+        <article class="card tilt reveal"><span class="status plan">Planned</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 7H6a3 3 0 0 0 0 6h3M15 7h3a3 3 0 0 1 0 6h-3M8 10h8"/><path d="M12 15v5"/></svg></div>
+          <div class="tag">Integrations</div><h3>Connect business tools</h3>
+          <p>Target APIs, webhooks, and connectors for CRM, project-management, email, and collaboration platforms. Specific third-party integrations require validation.</p></article>
+        <article class="card tilt reveal"><span class="status dev">In development</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/></svg></div>
+          <div class="tag">Human oversight</div><h3>Approvals and guardrails</h3>
+          <p>Keep people in control of sensitive actions through permissions, checkpoints, scoped tool access, and reviewable decisions.</p></article>
+        <article class="card tilt reveal"><span class="status plan">Planned</span>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
+          <div class="tag">Operational visibility</div><h3>Trace every important step</h3>
+          <p>Plan for execution histories, task status, failure handling, and measurable outcomes so teams understand what their automations did.</p></article>
+      </div>
+      <p class="note">monday.com is referenced here only as a familiar example of a board-style workflow experience. A native monday.com integration inside AURA OS is not represented as available.</p>
+    </div>
+  </section>
+
+  <section id="use-cases">
+    <div class="wrap">
+      <div class="center reveal">
+        <div class="eyebrow">Who it's for</div>
+        <h2>Real workflows. <span class="grad">Less manual coordination.</span></h2>
+        <p class="sub">Example use cases for future pilots: illustrations of intended value, not claims of deployed customer solutions.</p>
+      </div>
+      <div class="uc">
+        <div class="uc-item reveal"><h3>Lead-to-follow-up automation</h3><p>Capture an inquiry, qualify it, assign an owner, draft follow-ups, and request approval before a message is sent.</p></div>
+        <div class="uc-item reveal"><h3>Project and task coordination</h3><p>Turn requests into tracked work items, propose next actions, flag blockers, and synchronize approved updates across tools.</p></div>
+        <div class="uc-item reveal"><h3>Customer service operations</h3><p>Classify incoming requests, gather approved context, prepare suggested responses, and route exceptions to a person.</p></div>
+        <div class="uc-item reveal"><h3>Document and knowledge workflows</h3><p>Extract structured information, assemble evidence, and support review of routine reports with traceable source references.</p></div>
+        <div class="uc-item reveal"><h3>Recurring back-office workflows</h3><p>Coordinate reminders, checks, reporting, and approvals for repetitive operational processes.</p></div>
+        <div class="uc-item reveal"><h3>Cross-tool agent orchestration</h3><p>Connect multi-step processes through explicit API actions while keeping credentials, permissions, and audit boundaries intact.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap arch">
+      <div class="stack" aria-hidden="true">
+        <div class="stack-inner">
+          <div class="layer l1"><em>L1</em><span>COMMANDER</span></div>
+          <div class="layer l2"><em>L2</em><span>PLANNER</span></div>
+          <div class="layer l3"><em>L3</em><span>EXECUTOR</span></div>
+          <div class="layer l4"><em>L4</em><span>REVIEW</span></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="eyebrow">Design approach</div>
+        <h2>Reasoning plus <span class="grad">deterministic control.</span></h2>
+        <p class="sub" style="margin-bottom:26px">AURA OS uses a Commander → Planner → Executor approach in its development architecture, pairing AI reasoning with explicit tool boundaries, verification, and human checkpoints.</p>
+        <ol class="steps">
+          <li><b>01</b><div><h3>Commander</h3><p>Receives the goal and sets scope and constraints.</p></div></li>
+          <li><b>02</b><div><h3>Planner</h3><p>Breaks the goal into tasks and decision points.</p></div></li>
+          <li><b>03</b><div><h3>Executor</h3><p>Runs tasks through explicit, permissioned tool calls.</p></div></li>
+          <li><b>04</b><div><h3>Review</h3><p>Verifies results and routes sensitive actions to a person.</p></div></li>
+        </ol>
+        <div class="state">● AURA OS is a development-stage product · not yet commercially available</div>
+        <p class="fine">Implementation, integrations, and deployment readiness are evolving. Descriptions reflect product direction, not a claim that every capability is production-ready.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta-box reveal">
+        <div>
+          <div class="eyebrow">Who we are</div>
+          <h2>Building with <span class="grad">reliability</span> in mind.</h2>
+          <p class="sub">Foundry Agent Labs is an Ontario-registered software business in Canada. We deliver monday.com setup, automation, admin configuration and support, along with MCP integrations and agentic workflows. Our first product, AURA OS, is in active development and is intended to bring AI agent orchestration, workflow automation, board-style workflow design, and human-controlled execution together for business teams.</p>
+          <p class="fine" style="margin-top:16px">Business registration completed in Ontario, Canada. AURA OS remains in development and is not yet commercially available.</p>
+        </div>
+        <div class="contact-card">
+          <h3>Let's talk about your workflows</h3>
+          <p class="fine" style="font-size:14px;color:var(--muted)">Tell us about your monday.com account or the repetitive work your team wants to automate.</p>
+          <a class="btn primary" href="mailto:founder@foundryagentlabs.com?subject=monday.com%20%2F%20automation%20project">Email Foundry Agent Labs →</a>
+          <div class="email-row">
+            <span class="email-text" id="email-text">founder@foundryagentlabs.com</span>
+            <button type="button" class="copy-btn" data-copy="founder@foundryagentlabs.com" aria-live="polite">Copy</button>
+          </div>
+          <p class="fine">monday.com and automation projects, AURA OS pilot conversations, and partnerships.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer><span>© 2026 Foundry Agent Labs · AURA OS</span><span>Contact: <a href="mailto:founder@foundryagentlabs.com">founder@foundryagentlabs.com</a></span></footer>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+
+  // Mobile menu
+  const btn = document.querySelector('.menu-btn'), links = document.getElementById('navlinks');
+  btn.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  links.addEventListener('click', e => { if (e.target.tagName === 'A') { links.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
+
+  // Copy email
+  document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', async () => {
+    const v = b.dataset.copy;
+    try { await navigator.clipboard.writeText(v); b.textContent = 'Copied ✓'; }
+    catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('email-text')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 2000);
+  }));
+
+  // Scroll reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+
+  // 3D tilt cards (desktop only)
+  if (fine && !reduce) {
+    document.querySelectorAll('.tilt').forEach(c => {
+      c.addEventListener('pointermove', e => {
+        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.transform = `rotateY(${(x - .5) * 12}deg) rotateX(${(.5 - y) * 12}deg) translateZ(0)`;
+        c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+      });
+      c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+    });
+  }
+
+  // 3D neural orb (vanilla canvas, no dependencies)
+  const cv = document.getElementById('orb'), ctx = cv.getContext('2d');
+  const N = innerWidth < 700 ? 120 : 190, pts = [], edges = [];
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i / (N - 1)) * 2, rad = Math.sqrt(1 - y * y), t = golden * i;
+    pts.push([Math.cos(t) * rad, y, Math.sin(t) * rad]);
+  }
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+    const d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1], pts[i][2] - pts[j][2]);
+    if (d < .3) edges.push([i, j]);
+  }
+  const ring = Array.from({ length: 70 }, (_, i) => i / 70 * Math.PI * 2);
+  let W, H, S, rotY = 0, rotX = .35, tx = 0, ty = 0, visible = true;
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect();
+    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); S = Math.min(W, H) * .34;
+  };
+  addEventListener('resize', resize); resize();
+  if (fine) addEventListener('pointermove', e => { tx = (e.clientX / innerWidth - .5) * .6; ty = (e.clientY / innerHeight - .5) * .4; });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(cv);
+
+  const project = (p, ry, rx) => {
+    let [x, y, z] = p;
+    let c = Math.cos(ry), s = Math.sin(ry); [x, z] = [x * c - z * s, x * s + z * c];
+    c = Math.cos(rx); s = Math.sin(rx); [y, z] = [y * c - z * s, y * s + z * c];
+    const f = 2.6 / (2.6 + z);
+    return [W / 2 + x * S * f, H / 2 + y * S * f, z, f];
+  };
+
+  const draw = t => {
+    ctx.clearRect(0, 0, W, H);
+    const ry = rotY + tx, rx = rotX + ty;
+    // glow core
+    const g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, S * 1.3);
+    g.addColorStop(0, 'rgba(94,240,210,.16)'); g.addColorStop(.5, 'rgba(125,155,255,.07)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const P = pts.map(p => project(p, ry, rx));
+    ctx.lineWidth = 1;
+    for (const [i, j] of edges) {
+      const a = P[i], b = P[j], depth = (2 - (a[2] + b[2]) / 2) / 3;
+      ctx.strokeStyle = `rgba(125,170,255,${.05 + depth * .25})`;
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+    P.forEach((p, i) => {
+      const depth = (1 - p[2]) / 2, pulse = .5 + .5 * Math.sin(t / 600 + i);
+      ctx.fillStyle = i % 9 === 0 ? `rgba(94,240,210,${.4 + depth * .6})` : `rgba(220,232,255,${.2 + depth * .6})`;
+      ctx.beginPath(); ctx.arc(p[0], p[1], (i % 9 === 0 ? 2.6 + pulse : 1.4) * p[3], 0, 7); ctx.fill();
+    });
+    // orbit ring
+    const tilt = .9;
+    ctx.beginPath();
+    ring.forEach((a, k) => {
+      const q = project([Math.cos(a) * 1.45, Math.sin(a) * 1.45 * Math.sin(tilt) * .25, Math.sin(a) * 1.45], ry * .5, rx + .2);
+      k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]);
+    });
+    ctx.closePath(); ctx.strokeStyle = 'rgba(177,140,255,.28)'; ctx.stroke();
+    const sa = t / 1400, sq = project([Math.cos(sa) * 1.45, Math.sin(sa) * 1.45 * Math.sin(tilt) * .25, Math.sin(sa) * 1.45], ry * .5, rx + .2);
+    ctx.fillStyle = '#5ef0d2'; ctx.shadowColor = '#5ef0d2'; ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.arc(sq[0], sq[1], 4 * sq[3], 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+  };
+
+  if (reduce) { draw(0); return; }
+  const loop = t => { if (visible) { rotY += .0028; draw(t); } requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
