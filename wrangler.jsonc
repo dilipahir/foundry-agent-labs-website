@@ -12,5 +12,13 @@
     "CONTACT_TO": "founder@foundryagentlabs.com",
     "CONTACT_FROM": "Foundry Website <website@foundryagentlabs.com>"
   },
+  // Settings for branch preview deployments (`wrangler preview`).
+  // Previews email the same inbox; the subject is the same, so test messages are easy to spot.
+  "previews": {
+    "vars": {
+      "CONTACT_TO": "founder@foundryagentlabs.com",
+      "CONTACT_FROM": "Foundry Website <website@foundryagentlabs.com>"
+    }
+  },
   "observability": { "enabled": true }
 }
