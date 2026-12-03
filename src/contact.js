@@ -1,7 +1,7 @@
-// Cloudflare Pages Function: POST /api/contact
+// Contact form handler: POST /api/contact (called from src/worker.js)
 // Receives the website contact form and emails it to you via Resend.
 //
-// Required environment variables (Pages > Settings > Variables and Secrets):
+// Required environment variables (Worker > Settings > Variables and Secrets):
 //   RESEND_API_KEY   (secret)  Resend API key with "Sending access" only
 //   CONTACT_TO                 e.g. founder@foundryagentlabs.com
 //   CONTACT_FROM               e.g. Foundry Website <website@foundryagentlabs.com>
@@ -33,7 +33,7 @@ const clean = (v, max, keepNewlines = false) => {
   return v.replace(re, ' ').trim().slice(0, max);
 };
 
-export async function onRequestPost({ request, env }) {
+export async function handleContact(request, env) {
   // 1. Only accept requests from your own site
   const origin = request.headers.get('Origin') || '';
   const allowed = (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
