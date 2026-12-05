@@ -1,678 +1,3425 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#F4F0E8" />
-<meta name="description" content="Foundry Agent Labs builds AI agents, agentic workflows, custom software, MCP integrations and monday.com solutions for business teams. Based in Ontario, Canada." />
-<!-- Optional spam protection: paste your Cloudflare Turnstile SITE key below (leave empty to disable) -->
-<meta name="turnstile-sitekey" content="" />
-<title>Foundry Agent Labs | AI Agents, Agentic Workflows & Custom Software</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<style>
-:root{
-  --paper:#F4F0E8;--paper2:#FBF9F4;--ink:#1B1A17;--ink2:#3D3A33;--muted:#6B6558;--line:#D9D2C3;--line2:#C9C0AE;
-  --acc:#C2410C;--acc-soft:#F6E3D6;--sage:#5E7A62;--sage-soft:#E3EBE2;
-  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
-  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
-::selection{background:var(--acc-soft)}
-.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;z-index:200}
-.skip:focus{left:12px}
-.serif{font-family:var(--serif);font-weight:400}
-em.acc{font-style:italic;color:var(--acc)}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-/* Nav */
-header.top{position:sticky;top:0;z-index:50;background:rgba(244,240,232,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav{display:flex;justify-content:space-between;align-items:center;height:68px;gap:20px}
-.brand{font-family:var(--serif);font-size:23px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.brand i{width:9px;height:9px;border-radius:50%;background:var(--acc);display:inline-block}
-.navlinks{display:flex;align-items:center;gap:26px;font-size:14px;color:var(--ink2)}
-.navlinks a{position:relative}
-.navlinks a:not(.pill)::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:var(--ink);transition:right .25s}
-.navlinks a:not(.pill):hover::after{right:0}
-.pill{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;transition:background .2s,transform .2s}
-.pill:hover{background:var(--acc);transform:translateY(-1px)}
-.pill.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-.pill.ghost:hover{background:var(--ink);color:var(--paper)}
-.menu-btn{display:none;font:inherit;font-size:14px;background:none;border:1px solid var(--ink);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+  <title>Foundry Agent Labs | AI Agents That Handle Real Work</title>
+  <meta name="description" content="Foundry Agent Labs builds carefully controlled AI agents, agentic workflows, custom software and integrations for repetitive operational work.">
+  <meta name="theme-color" content="#F4F0E8">
+  <link rel="canonical" href="https://foundryagentlabs.com/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Foundry Agent Labs">
+  <meta property="og:title" content="Foundry Agent Labs | AI Agents That Handle Real Work">
+  <meta property="og:description" content="AI agents, agentic workflows, custom software and integrations, built carefully and kept under human control. Ontario, Canada.">
+  <meta property="og:url" content="https://foundryagentlabs.com/">
+  <meta property="og:image" content="https://foundryagentlabs.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Optional spam protection: paste your Cloudflare Turnstile SITE key below (leave empty to disable) -->
+  <meta name="turnstile-sitekey" content="">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Foundry Agent Labs",
+    "url": "https://foundryagentlabs.com/",
+    "email": "founder@foundryagentlabs.com",
+    "description": "AI agents, agentic workflows, custom software, MCP and API integrations, and monday.com solutions.",
+    "address": { "@type": "PostalAddress", "addressRegion": "ON", "addressCountry": "CA" },
+    "areaServed": "CA"
+  }
+  </script>
 
-/* Hero */
-.hero{display:grid;grid-template-columns:1.65fr 1fr;gap:56px;padding:84px 0 72px;align-items:end}
-.kicker{font-size:13px;color:var(--muted);margin:0 0 22px;display:flex;align-items:center;gap:10px}
-.kicker::before{content:"";width:28px;height:1px;background:var(--muted)}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.6vw,88px);line-height:.98;letter-spacing:-.02em;margin:0 0 26px}
-.lead{font-size:clamp(16px,1.5vw,18.5px);color:var(--ink2);max-width:540px;margin:0 0 32px}
-.hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.textlink{font-size:15px;border-bottom:1px solid var(--ink);padding-bottom:2px}
-.textlink:hover{color:var(--acc);border-color:var(--acc)}
-.note{border-left:1px solid var(--line2);padding:6px 0 6px 28px}
-.monogram{width:72px;height:72px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--serif);font-size:30px;margin-bottom:18px}
-.note blockquote{margin:0 0 14px;font-family:var(--serif);font-size:24px;line-height:1.25;font-style:italic}
-.note .who{font-size:13px;color:var(--muted);margin:0}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
-/* Strip */
-.strip{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:16px 0;overflow:hidden;white-space:nowrap}
-.strip-track{display:inline-flex;gap:44px;animation:slide 40s linear infinite;font-family:var(--serif);font-size:24px;color:var(--ink2)}
-.strip-track span::after{content:"✳";color:var(--acc);font-size:16px;margin-left:44px;vertical-align:middle}
-@keyframes slide{to{transform:translateX(-50%)}}
-
-/* Section heads */
-section{padding:110px 0}
-.sec-head{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;margin-bottom:64px;align-items:end}
-.sec-label{font-size:13px;color:var(--muted);display:flex;gap:12px;align-items:center;margin:0 0 14px}
-.sec-label b{font-weight:500;color:var(--acc)}
-h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.8vw,62px);line-height:1;letter-spacing:-.015em;margin:0}
-.sec-head p{color:var(--ink2);margin:0;font-size:17px;max-width:560px}
-
-/* Services */
-.svc{display:grid;grid-template-columns:70px 1fr 1.05fr;gap:40px;padding:48px 0;border-top:1px solid var(--line2);align-items:center}
-.svc:last-of-type{border-bottom:1px solid var(--line2)}
-.svc-num{font-family:var(--serif);font-size:30px;color:var(--acc);align-self:start;line-height:1}
-.svc h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,40px);line-height:1.05;margin:0 0 14px;letter-spacing:-.01em}
-.svc p{color:var(--ink2);margin:0 0 18px;max-width:470px}
-.svc ul{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px}
-.svc li{font-size:13px;border:1px solid var(--line2);border-radius:999px;padding:5px 12px;color:var(--ink2);background:var(--paper2)}
-.svc .textlink{font-size:14px}
-.fig{background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}
-.fig figcaption{font-size:12px;color:var(--muted);margin-top:10px;display:flex;justify-content:space-between}
-.fig svg{width:100%;height:auto;display:block}
-.trademark{font-size:12.5px;color:var(--muted);margin-top:22px;max-width:760px}
-
-/* Diagram styling */
-.d .n{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}
-.d .n-acc{fill:var(--acc-soft);stroke:var(--acc);stroke-width:1.2}
-.d .n-sage{fill:var(--sage-soft);stroke:var(--sage);stroke-width:1.2}
-.d .n-ink{fill:var(--ink);stroke:var(--ink)}
-.d .ln{fill:none;stroke:var(--ink);stroke-width:1.2}
-.d .ln-soft{fill:none;stroke:var(--line2);stroke-width:1.2}
-.d .flow{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 5;animation:flow 1.6s linear infinite}
-.d .flow-acc{fill:none;stroke:var(--acc);stroke-width:1.4;stroke-dasharray:4 5;animation:flow 1.6s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-18}}
-.d text{font-family:var(--sans);font-size:12px;fill:var(--ink)}
-.d .t-s{font-size:10.5px;fill:var(--muted)}
-.d .t-acc{fill:var(--acc)}
-.d .t-inv{fill:var(--paper)}
-.d .t-serif{font-family:var(--serif);font-size:17px}
-.d .dot{fill:var(--acc)}
-
-/* Process */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
-.step{padding:28px 26px 8px 0;border-right:1px solid var(--line2);margin-right:26px}
-.step:last-child{border-right:0;margin-right:0}
-.step .k{font-family:var(--serif);font-size:56px;line-height:1;color:var(--acc);display:block;margin-bottom:18px}
-.step h3{font-size:17px;font-weight:600;margin:0 0 8px}
-.step p{font-size:15px;color:var(--ink2);margin:0}
-
-/* Approach / AURA */
-.dark{background:var(--ink);color:var(--paper)}
-.dark .sec-label{color:#a8a192}
-.dark .sec-head p,.dark p{color:#cfc8b8}
-.dark .fig{background:#24221E;border-color:#3a372f}
-.dark .d .n{fill:#24221E;stroke:#E8E2D4}
-.dark .d .ln,.dark .d .flow{stroke:#E8E2D4}
-.dark .d text{fill:#F4F0E8}
-.dark .d .t-s{fill:#a8a192}
-.dark .d .n-acc{fill:#3a2418}
-.dark .d .t-acc{fill:#F08A52}
-.aura{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
-.aura h3{font-family:var(--serif);font-weight:400;font-size:34px;margin:0 0 14px;color:var(--paper)}
-.badge{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;border:1px solid #F08A52;color:#F6B48C;border-radius:999px;padding:5px 12px;margin-bottom:18px}
-.badge i{width:7px;height:7px;border-radius:50%;background:#F08A52}
-.fine{font-size:13px;color:#a8a192}
-.dark .pill{background:var(--paper);color:var(--ink)}
-.dark .pill:hover{background:var(--acc);color:var(--paper)}
-.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:72px;border-top:1px solid #3a372f}
-.principles div{padding:24px 24px 0 0}
-.principles h4{font-family:var(--serif);font-weight:400;font-size:24px;margin:0 0 6px;color:var(--paper)}
-.principles p{font-size:14.5px;margin:0}
-
-/* Examples */
-.examples{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
-.ex{padding:26px 0;border-top:1px solid var(--line2);display:grid;grid-template-columns:34px 1fr;gap:10px}
-.ex .arr{color:var(--acc);font-family:var(--serif);font-size:22px;line-height:1.2}
-.ex h3{font-family:var(--serif);font-weight:400;font-size:25px;margin:0 0 6px;line-height:1.15}
-.ex p{margin:0;color:var(--ink2);font-size:15px}
-.ex-note{font-size:13px;color:var(--muted);margin-top:26px}
-
-/* Contact */
-.contact{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:start}
-.contact h2{margin-bottom:22px}
-.contact .body{color:var(--ink2);font-size:17px;max-width:560px}
-.card{background:var(--paper2);border:1px solid var(--line2);border-radius:20px;padding:30px}
-.card h3{font-family:var(--serif);font-weight:400;font-size:28px;margin:0 0 8px}
-.card p{color:var(--ink2);font-size:15px;margin:0 0 20px}
-.card .pill{width:100%;justify-content:center;padding:14px}
-.email-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin:16px 0;border-radius:12px;border:1px dashed var(--line2)}
-.email-text{font-size:14.5px;user-select:all;word-break:break-all}
-.copy-btn{flex:none;font:inherit;font-size:13px;font-weight:500;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
-.copy-btn:hover{background:var(--ink);color:var(--paper)}
-.small{font-size:13px;color:var(--muted)}
-
-footer{border-top:1px solid var(--ink);padding:30px 0 46px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-footer a{border-bottom:1px solid var(--line2)}
-footer a:hover{color:var(--acc)}
-
-/* Modal */
-.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(27,26,23,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-.modal.open{display:flex}
-.modal-box{position:relative;width:100%;max-width:640px;max-height:calc(100vh - 40px);overflow:auto;border-radius:22px;padding:34px;background:var(--paper);border:1px solid var(--line2);box-shadow:0 30px 80px -30px rgba(27,26,23,.5);animation:pop .22s ease-out}
-@keyframes pop{from{opacity:0;transform:translateY(10px)}}
-.modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
-.modal-close:hover{border-color:var(--ink)}
-.modal h2{font-size:38px;margin:4px 0 8px}
-.modal .lede{color:var(--ink2);margin:0 0 24px;font-size:15px}
-fieldset{border:0;padding:0;margin:0 0 22px}
-legend{font-size:13px;font-weight:500;margin-bottom:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{position:relative}
-.chip input{position:absolute;opacity:0;pointer-events:none}
-.chip span{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);font-size:14px;cursor:pointer;background:var(--paper2);transition:all .15s}
-.chip span:hover{border-color:var(--ink)}
-.chip input:checked + span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.chip input:focus-visible + span{outline:2px solid var(--acc);outline-offset:3px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field{display:flex;flex-direction:column;gap:6px}
-.field.full{grid-column:1/-1}
-.field label{font-size:13px;font-weight:500}
-.field input,.field textarea,.field select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper2);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;outline:none}
-.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--ink)}
-.field textarea{min-height:120px;resize:vertical}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.form-actions{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:20px}
-.form-msg{margin-top:14px;font-size:14px;min-height:20px}
-.form-msg.err{color:#B42318}
-.form-done{text-align:center;padding:30px 10px}
-.form-done .big{font-family:var(--serif);font-size:64px;color:var(--acc);line-height:1}
-button.pill{font:inherit;font-size:15px;font-weight:500;border:0;cursor:pointer}
-button.pill[disabled]{opacity:.6;cursor:wait;transform:none}
-
-/* Reveal */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-
-@media (max-width:980px){
-  .hero,.sec-head,.aura,.contact{grid-template-columns:1fr;gap:36px}
-  .svc{grid-template-columns:48px 1fr;gap:20px 24px}
-  .svc .fig{grid-column:1/-1}
-  .steps{grid-template-columns:1fr 1fr}
-  .step{border-right:0;margin-right:0;border-bottom:1px solid var(--line2);padding-bottom:22px}
-  .principles{grid-template-columns:1fr}
-}
-@media (max-width:720px){
-  .menu-btn{display:block}
-  .navlinks{position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 28px 22px;background:var(--paper);border-bottom:1px solid var(--line);display:none}
-  .navlinks.open{display:flex}
-  .navlinks a{padding:12px 0;border-bottom:1px solid var(--line)}
-  .navlinks .pill{margin-top:14px;justify-content:center;border-bottom:0}
-  .navlinks a::after{display:none}
-  section{padding:76px 0}
-  .hero{padding:52px 0 52px}
-  .examples,.fields{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
-  .svc{grid-template-columns:1fr}
-  .modal-box{padding:26px 18px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .reveal{opacity:1;transform:none}
-}
-</style>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="top">
-  <div class="wrap">
-    <nav aria-label="Primary">
-      <a href="#top" class="brand" aria-label="Foundry Agent Labs home"><i aria-hidden="true"></i>Foundry Agent Labs</a>
-      <button class="menu-btn" aria-expanded="false" aria-controls="navlinks">Menu</button>
-      <div class="navlinks" id="navlinks">
-        <a href="#services">Services</a>
-        <a href="#process">How we work</a>
-        <a href="#aura">AURA OS</a>
-        <a href="#about">About</a>
-        <a href="#contact" class="pill" data-contact>Start a project →</a>
-      </div>
-    </nav>
-  </div>
-</header>
-
-<main id="main">
-  <div class="wrap" id="top">
-    <div class="hero">
-      <div>
-        <p class="kicker">Ontario, Canada · AI agents, software and automation</p>
-        <h1>We build AI agents that take <em class="acc">real work</em> off your team's plate.</h1>
-        <p class="lead">Custom AI agents, agentic workflows, software and integrations, built carefully, connected to the tools you already use, and kept under human control.</p>
-        <div class="hero-actions">
-          <a href="#contact" class="pill" data-contact>Book a free consult →</a>
-          <a href="#services" class="textlink">See what we build</a>
-        </div>
-      </div>
-      <aside class="note" aria-label="A note from the founder">
-        <div class="monogram" aria-hidden="true">F</div>
-        <blockquote>"Automation should earn trust. Every agent we build shows its work and asks before it does anything that matters."</blockquote>
-        <p class="who">Founder, Foundry Agent Labs</p>
-      </aside>
-    </div>
-  </div>
-
-  <div class="strip" aria-hidden="true">
-    <div class="strip-track">
-      <span>AI agents</span><span>Agentic workflows</span><span>Custom software</span><span>MCP servers</span><span>API integrations</span><span>monday.com</span><span>n8n automation</span><span>Ongoing support</span>
-      <span>AI agents</span><span>Agentic workflows</span><span>Custom software</span><span>MCP servers</span><span>API integrations</span><span>monday.com</span><span>n8n automation</span><span>Ongoing support</span>
-    </div>
-  </div>
-
-  <section id="services">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div><p class="sec-label"><b>01</b> Services</p><h2>What we build</h2></div>
-        <p>From a single automation to a full AI-powered application. We design it, build it, connect it to your tools and stay on to support it.</p>
-      </div>
-
-      <!-- 1 AI agents -->
-      <article class="svc reveal">
-        <span class="svc-num">01</span>
-        <div>
-          <h3>AI agent development</h3>
-          <p>Custom agents that understand a goal, plan the steps, use the tools you approve and hand decisions to a person when it matters.</p>
-          <ul><li>Lead and inbox agents</li><li>Research and reporting</li><li>Internal assistants</li></ul>
-          <a href="#contact" class="textlink" data-contact="ai-agents">Discuss an agent →</a>
-        </div>
-        <figure class="fig" style="margin:0">
-          <svg class="d" viewBox="0 0 420 240" role="img" aria-labelledby="d1t"><title id="d1t">An AI agent receives a goal, uses approved tools such as CRM, email, documents and calendar, and asks a person for approval.</title>
-            <rect class="n" x="8" y="98" width="104" height="44" rx="10"/><text x="60" y="117" text-anchor="middle">Your goal</text><text class="t-s" x="60" y="132" text-anchor="middle">follow up leads</text>
-            <path class="flow" d="M112 120 H160"/>
-            <circle class="n-ink" cx="210" cy="120" r="46"/><text class="t-inv t-serif" x="210" y="118" text-anchor="middle">Agent</text><text class="t-inv" x="210" y="136" text-anchor="middle" style="font-size:10.5px">plan · act · check</text>
-            <path class="ln-soft" d="M245 92 L300 40 M256 112 L300 100 M256 130 L300 142 M245 150 L300 200"/>
-            <rect class="n" x="300" y="24" width="92" height="32" rx="8"/><text x="346" y="44" text-anchor="middle">CRM</text>
-            <rect class="n" x="300" y="84" width="92" height="32" rx="8"/><text x="346" y="104" text-anchor="middle">Email</text>
-            <rect class="n" x="300" y="126" width="92" height="32" rx="8"/><text x="346" y="146" text-anchor="middle">Documents</text>
-            <rect class="n-acc" x="300" y="184" width="92" height="32" rx="8"/><text class="t-acc" x="346" y="204" text-anchor="middle">You approve</text>
-            <circle class="dot" cx="160" cy="120" r="3.5"/>
-          </svg>
-          <figcaption><span>Example: lead follow-up agent</span><span>Tools are allow-listed</span></figcaption>
-        </figure>
-      </article>
-
-      <!-- 2 Agentic workflows -->
-      <article class="svc reveal">
-        <span class="svc-num">02</span>
-        <div>
-          <h3>Agentic workflows</h3>
-          <p>Multi-step processes where AI handles the judgement calls and reliable automation handles the rest, with checkpoints and a full record of what ran.</p>
-          <ul><li>n8n and webhooks</li><li>Approvals built in</li><li>Audit trail</li></ul>
-          <a href="#contact" class="textlink" data-contact="agentic-workflows">Discuss a workflow →</a>
-        </div>
-        <figure class="fig" style="margin:0">
-          <svg class="d" viewBox="0 0 420 240" role="img" aria-labelledby="d2t"><title id="d2t">A new inquiry triggers an agent that qualifies it, a person approves, an automation updates the CRM and sends a reply.</title>
-            <rect class="n" x="10" y="40" width="96" height="44" rx="10"/><text x="58" y="60" text-anchor="middle">New inquiry</text><text class="t-s" x="58" y="75" text-anchor="middle">trigger</text>
-            <path class="flow" d="M106 62 H150"/>
-            <rect class="n-ink" x="150" y="40" width="112" height="44" rx="10"/><text class="t-inv" x="206" y="60" text-anchor="middle">Agent qualifies</text><text class="t-inv" x="206" y="75" text-anchor="middle" style="font-size:10.5px">score + draft reply</text>
-            <path class="flow" d="M262 62 H300"/>
-            <path class="n-acc" d="M346 22 L392 62 L346 102 L300 62 Z"/><text class="t-acc" x="346" y="59" text-anchor="middle" style="font-size:11px">Approve?</text><text class="t-s" x="346" y="74" text-anchor="middle">you</text>
-            <path class="flow-acc" d="M346 102 V138 H262"/>
-            <text class="t-s" x="352" y="122">yes</text>
-            <rect class="n-sage" x="150" y="116" width="112" height="44" rx="10"/><text x="206" y="136" text-anchor="middle">n8n automation</text><text class="t-s" x="206" y="151" text-anchor="middle">deterministic</text>
-            <path class="flow" d="M150 138 H100 V188"/>
-            <rect class="n" x="20" y="188" width="104" height="34" rx="8"/><text x="72" y="209" text-anchor="middle">CRM updated</text>
-            <rect class="n" x="140" y="188" width="104" height="34" rx="8"/><text x="192" y="209" text-anchor="middle">Reply sent</text>
-            <path class="ln-soft" d="M124 205 H140"/>
-            <rect class="n" x="268" y="188" width="128" height="34" rx="8"/><text x="332" y="209" text-anchor="middle">Logged for review</text>
-            <path class="ln-soft" d="M244 205 H268"/>
-          </svg>
-          <figcaption><span>Example: inquiry to CRM</span><span>AI + automation + a person</span></figcaption>
-        </figure>
-      </article>
-
-      <!-- 3 Software -->
-      <article class="svc reveal">
-        <span class="svc-num">03</span>
-        <div>
-          <h3>Custom software and applications</h3>
-          <p>Web apps, internal tools, client portals and APIs built around how your business actually runs, from first prototype to production.</p>
-          <ul><li>Internal tools</li><li>Client portals</li><li>APIs and dashboards</li></ul>
-          <a href="#contact" class="textlink" data-contact="software">Discuss an app →</a>
-        </div>
-        <figure class="fig" style="margin:0">
-          <svg class="d" viewBox="0 0 420 240" role="img" aria-labelledby="d3t"><title id="d3t">A web application window with a sidebar, a table of records and a chart, connected to an API and a database.</title>
-            <rect class="n" x="12" y="14" width="290" height="212" rx="12"/>
-            <path class="ln-soft" d="M12 40 H302"/><circle cx="28" cy="27" r="4" class="n-acc"/><circle cx="42" cy="27" r="4" class="n"/><circle cx="56" cy="27" r="4" class="n"/>
-            <rect class="n-ink" x="12" y="40" width="66" height="186"/><rect x="22" y="56" width="44" height="6" rx="3" fill="#F4F0E8"/><rect x="22" y="74" width="36" height="6" rx="3" fill="#8b8576"/><rect x="22" y="92" width="40" height="6" rx="3" fill="#8b8576"/><rect x="22" y="110" width="30" height="6" rx="3" fill="#8b8576"/>
-            <text x="92" y="64" class="t-serif">Projects</text>
-            <rect class="n-acc" x="230" y="52" width="58" height="20" rx="10"/><text class="t-acc" x="259" y="66" text-anchor="middle" style="font-size:10.5px">+ New</text>
-            <g class="ln-soft"><path d="M92 84 H290 M92 104 H290 M92 124 H290 M92 144 H290"/></g>
-            <rect x="92" y="90" width="80" height="7" rx="3" fill="#C9C0AE"/><rect x="232" y="90" width="44" height="8" rx="4" fill="#E3EBE2"/>
-            <rect x="92" y="110" width="66" height="7" rx="3" fill="#C9C0AE"/><rect x="232" y="110" width="44" height="8" rx="4" fill="#F6E3D6"/>
-            <rect x="92" y="130" width="90" height="7" rx="3" fill="#C9C0AE"/><rect x="232" y="130" width="44" height="8" rx="4" fill="#E3EBE2"/>
-            <g><rect x="100" y="186" width="16" height="28" fill="#C9C0AE"/><rect x="124" y="172" width="16" height="42" fill="#C9C0AE"/><rect x="148" y="180" width="16" height="34" fill="#C9C0AE"/><rect x="172" y="160" width="16" height="54" fill="#C2410C"/><rect x="196" y="168" width="16" height="46" fill="#C9C0AE"/></g>
-            <path class="flow" d="M302 90 H330"/>
-            <rect class="n" x="330" y="70" width="78" height="40" rx="10"/><text x="369" y="94" text-anchor="middle">API</text>
-            <path class="flow" d="M369 110 V146"/>
-            <ellipse class="n-sage" cx="369" cy="154" rx="36" ry="9"/><path class="n-sage" d="M333 154 V186 A36 9 0 0 0 405 186 V154"/><ellipse class="ln" cx="369" cy="154" rx="36" ry="9" style="stroke:var(--sage)"/><text x="369" y="182" text-anchor="middle">Database</text>
-          </svg>
-          <figcaption><span>Example: internal project tool</span><span>Web · API · data</span></figcaption>
-        </figure>
-      </article>
-
-      <!-- 4 Integrations -->
-      <article class="svc reveal">
-        <span class="svc-num">04</span>
-        <div>
-          <h3>MCP and API integrations</h3>
-          <p>MCP servers, APIs and webhooks that give your agents and apps safe access to your CRM, inbox, project tools and data, with scoped credentials and clear limits.</p>
-          <ul><li>MCP servers</li><li>REST APIs and webhooks</li><li>Least-privilege access</li></ul>
-          <a href="#contact" class="textlink" data-contact="integrations">Discuss an integration →</a>
-        </div>
-        <figure class="fig" style="margin:0">
-          <svg class="d" viewBox="0 0 420 240" role="img" aria-labelledby="d4t"><title id="d4t">An MCP hub connects an AI agent to CRM, Gmail, Slack, a database and monday.com, each with scoped access.</title>
-            <rect class="n-ink" x="16" y="98" width="86" height="44" rx="10"/><text class="t-inv" x="59" y="124" text-anchor="middle">AI agent</text>
-            <path class="flow" d="M102 120 H160"/>
-            <rect class="n-acc" x="160" y="88" width="94" height="64" rx="14"/><text class="t-acc t-serif" x="207" y="118" text-anchor="middle">MCP</text><text class="t-s" x="207" y="136" text-anchor="middle">permissions</text>
-            <g class="ln-soft"><path d="M254 104 L276 33 M254 113 L276 77 M254 122 L276 121 M254 131 L276 165 M254 140 L276 209"/></g>
-            <g>
-              <rect class="n" x="276" y="18" width="136" height="30" rx="8"/><text x="288" y="37">CRM</text><text class="t-s" x="402" y="37" text-anchor="end">read/write</text>
-              <rect class="n" x="276" y="62" width="136" height="30" rx="8"/><text x="288" y="81">Gmail</text><text class="t-s" x="402" y="81" text-anchor="end">drafts only</text>
-              <rect class="n" x="276" y="106" width="136" height="30" rx="8"/><text x="288" y="125">Slack</text><text class="t-s" x="402" y="125" text-anchor="end">one channel</text>
-              <rect class="n" x="276" y="150" width="136" height="30" rx="8"/><text x="288" y="169">Database</text><text class="t-s" x="402" y="169" text-anchor="end">read only</text>
-              <rect class="n" x="276" y="194" width="136" height="30" rx="8"/><text x="288" y="213">monday.com</text><text class="t-s" x="402" y="213" text-anchor="end">boards</text>
-            </g>
-            <circle class="dot" cx="160" cy="120" r="3.5"/>
-          </svg>
-          <figcaption><span>Each connection gets only what it needs</span><span>Scoped by design</span></figcaption>
-        </figure>
-      </article>
-
-      <!-- 5 monday.com -->
-      <article class="svc reveal">
-        <span class="svc-num">05</span>
-        <div>
-          <h3>monday.com solutions</h3>
-          <p>Workflow setup, automations, admin configuration and governance, designed around how your team works, plus ongoing help as your processes change.</p>
-          <ul><li>Board and workflow setup</li><li>Automations</li><li>Admin and permissions</li></ul>
-          <a href="#contact" class="textlink" data-contact="monday">Discuss monday.com →</a>
-        </div>
-        <figure class="fig" style="margin:0">
-          <svg class="d" viewBox="0 0 420 240" role="img" aria-labelledby="d5t"><title id="d5t">A workflow board with to do, in progress and done columns, and an automation rule that notifies the owner when a task is done.</title>
-            <text x="14" y="26" class="t-serif">Client onboarding</text>
-            <g>
-              <text class="t-s" x="14" y="52">TO DO</text><text class="t-s" x="148" y="52">IN PROGRESS</text><text class="t-s" x="282" y="52">DONE</text>
-              <rect class="n" x="12" y="60" width="122" height="38" rx="8"/><rect x="22" y="72" width="70" height="6" rx="3" fill="#C9C0AE"/><rect x="22" y="84" width="40" height="5" rx="2.5" fill="#E3EBE2"/>
-              <rect class="n" x="12" y="106" width="122" height="38" rx="8"/><rect x="22" y="118" width="84" height="6" rx="3" fill="#C9C0AE"/><rect x="22" y="130" width="34" height="5" rx="2.5" fill="#F6E3D6"/>
-              <rect class="n" x="146" y="60" width="122" height="38" rx="8"/><rect x="156" y="72" width="62" height="6" rx="3" fill="#C9C0AE"/><rect x="156" y="84" width="46" height="5" rx="2.5" fill="#F6E3D6"/>
-              <rect class="n" x="146" y="106" width="122" height="38" rx="8" stroke-dasharray="4 4"/><text class="t-s" x="207" y="129" text-anchor="middle">moving →</text>
-              <rect class="n" x="280" y="60" width="122" height="38" rx="8"/><rect x="290" y="72" width="76" height="6" rx="3" fill="#C9C0AE"/><rect x="290" y="84" width="40" height="5" rx="2.5" fill="#E3EBE2"/>
-            </g>
-            <path class="flow-acc" d="M268 125 H300 V160"/>
-            <rect class="n-acc" x="60" y="164" width="342" height="58" rx="12"/>
-            <text class="t-acc" x="78" y="188" style="font-weight:500">Automation</text>
-            <text x="78" y="207">When status is Done → notify the owner</text>
-          </svg>
-          <figcaption><span>Example: onboarding board</span><span>Setup · automation · admin</span></figcaption>
-        </figure>
-      </article>
-
-      <!-- 6 Support -->
-      <article class="svc reveal">
-        <span class="svc-num">06</span>
-        <div>
-          <h3>Ongoing support and optimization</h3>
-          <p>Systems drift as businesses change. We monitor what we build, fix what breaks and keep improving it, so automation keeps paying off after launch.</p>
-          <ul><li>Monitoring</li><li>Fixes and changes</li><li>Monthly improvements</li></ul>
-          <a href="#contact" class="textlink" data-contact="support">Discuss support →</a>
-        </div>
-        <figure class="fig" style="margin:0">
-          <svg class="d" viewBox="0 0 420 240" role="img" aria-labelledby="d6t"><title id="d6t">A continuous loop of monitor, review, improve and ship, next to a chart of hours saved rising over time.</title>
-            <circle class="ln-soft" cx="120" cy="120" r="72"/>
-            <path class="flow-acc" d="M120 48 A72 72 0 0 1 192 120"/>
-            <rect class="n" x="78" y="30" width="84" height="32" rx="16"/><text x="120" y="50" text-anchor="middle">Monitor</text>
-            <rect class="n" x="150" y="104" width="84" height="32" rx="16"/><text x="192" y="124" text-anchor="middle">Review</text>
-            <rect class="n" x="78" y="178" width="84" height="32" rx="16"/><text x="120" y="198" text-anchor="middle">Improve</text>
-            <rect class="n-ink" x="6" y="104" width="84" height="32" rx="16"/><text class="t-inv" x="48" y="124" text-anchor="middle">Ship</text>
-            <path class="ln" d="M266 204 H404 M266 204 V40"/>
-            <text class="t-s" x="266" y="30">Time saved (illustrative)</text>
-            <path class="ln" d="M266 190 C300 186 316 170 336 150 S376 88 404 64" style="stroke:var(--acc);stroke-width:1.6"/>
-            <circle class="dot" cx="404" cy="64" r="4"/>
-            <text class="t-s" x="266" y="222">launch</text><text class="t-s" x="404" y="222" text-anchor="end">month 6</text>
-          </svg>
-          <figcaption><span>Support plans after launch</span><span>Monitor · fix · improve</span></figcaption>
-        </figure>
-      </article>
-
-      <p class="trademark">monday.com is a trademark of monday.com Ltd. Foundry Agent Labs is an independent service provider and is not affiliated with or endorsed by monday.com.</p>
-    </div>
-  </section>
-
-  <section id="process" style="padding-top:20px">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div><p class="sec-label"><b>02</b> How we work</p><h2>Small, working steps</h2></div>
-        <p>We start with one workflow that matters, get it working end to end, then expand. No six-month plans before anything runs.</p>
-      </div>
-      <div class="steps reveal">
-        <div class="step"><span class="k">i.</span><h3>Discover</h3><p>A free call to map the work your team repeats and find the best first thing to automate.</p></div>
-        <div class="step"><span class="k">ii.</span><h3>Design</h3><p>A short written plan: the workflow, the tools involved, where a person approves, and what it costs.</p></div>
-        <div class="step"><span class="k">iii.</span><h3>Build</h3><p>We build, test with your real cases and connect it to your tools, showing progress as we go.</p></div>
-        <div class="step"><span class="k">iv.</span><h3>Support</h3><p>Launch, monitor and improve. You get a system that keeps working, not a handover and a goodbye.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="aura" class="dark">
-    <div class="wrap">
-      <div class="aura">
-        <div class="reveal">
-          <p class="sec-label"><b style="color:#F08A52">03</b> Our own product</p>
-          <span class="badge"><i></i>In development · not yet available</span>
-          <h3>AURA OS: AI that plans, acts and checks its own work</h3>
-          <p>We're building AURA OS, a platform for running AI agents with the same principles we bring to client work. A Commander sets the goal, a Planner breaks it into tasks, an Executor runs them through approved tools, and a Review step verifies the result and brings in a person for anything risky.</p>
-          <p style="margin:22px 0 26px"><a href="#contact" class="pill" data-contact="aura-pilot">Ask about the pilot →</a></p>
-          <p class="fine">AURA OS is a development-stage product and is not yet commercially available. Descriptions reflect product direction, not a claim that every capability is production-ready.</p>
-        </div>
-        <figure class="fig reveal" style="margin:0">
-          <svg class="d" viewBox="0 0 420 250" role="img" aria-labelledby="d7t"><title id="d7t">AURA OS flow: Commander, Planner, Executor and Review, with a person approving risky actions and results feeding memory.</title>
-            <rect class="n" x="14" y="30" width="110" height="46" rx="10"/><text x="69" y="52" text-anchor="middle">Commander</text><text class="t-s" x="69" y="67" text-anchor="middle">goal + limits</text>
-            <path class="flow" d="M124 53 H154"/>
-            <rect class="n" x="154" y="30" width="110" height="46" rx="10"/><text x="209" y="52" text-anchor="middle">Planner</text><text class="t-s" x="209" y="67" text-anchor="middle">tasks + checks</text>
-            <path class="flow" d="M264 53 H294"/>
-            <rect class="n" x="294" y="30" width="110" height="46" rx="10"/><text x="349" y="52" text-anchor="middle">Executor</text><text class="t-s" x="349" y="67" text-anchor="middle">approved tools</text>
-            <path class="flow" d="M349 76 V124"/>
-            <rect class="n" x="294" y="124" width="110" height="46" rx="10"/><text x="349" y="146" text-anchor="middle">Review</text><text class="t-s" x="349" y="161" text-anchor="middle">verify result</text>
-            <path class="flow" d="M294 147 H244"/>
-            <path class="n-acc" d="M209 112 L244 147 L209 182 L174 147 Z"/><text class="t-acc" x="209" y="145" text-anchor="middle" style="font-size:11px">Person</text><text class="t-acc" x="209" y="158" text-anchor="middle" style="font-size:10.5px">approves</text>
-            <path class="flow" d="M174 147 H124"/>
-            <rect class="n" x="14" y="124" width="110" height="46" rx="10"/><text x="69" y="146" text-anchor="middle">Memory</text><text class="t-s" x="69" y="161" text-anchor="middle">learn from runs</text>
-            <path class="flow" d="M69 124 V76"/>
-            <text class="t-s" x="14" y="222">Every step is logged and reviewable.</text>
-          </svg>
-        </figure>
-      </div>
-      <div class="principles reveal">
-        <div><h4>A person stays in charge</h4><p>Anything sensitive or irreversible waits for approval.</p></div>
-        <div><h4>Least privilege</h4><p>Agents only get the tools and data a task needs.</p></div>
-        <div><h4>Everything is traceable</h4><p>You can see what ran, why, and what it changed.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="examples">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div><p class="sec-label"><b>04</b> Examples</p><h2>Where it helps first</h2></div>
-        <p>Typical starting points. Every business is different, so we'll suggest the right one on a call.</p>
-      </div>
-      <div class="examples reveal">
-        <div class="ex"><span class="arr">→</span><div><h3>Lead intake and follow-up</h3><p>Capture an inquiry, qualify it, assign an owner and draft the follow-up for approval.</p></div></div>
-        <div class="ex"><span class="arr">→</span><div><h3>Customer service triage</h3><p>Classify requests, gather context, suggest replies and route exceptions to a person.</p></div></div>
-        <div class="ex"><span class="arr">→</span><div><h3>Project coordination</h3><p>Turn requests into tracked tasks, flag blockers and keep tools in sync.</p></div></div>
-        <div class="ex"><span class="arr">→</span><div><h3>Documents and reporting</h3><p>Extract data from documents and assemble routine reports with sources attached.</p></div></div>
-        <div class="ex"><span class="arr">→</span><div><h3>Back-office routines</h3><p>Reminders, checks, approvals and recurring reports that run on their own.</p></div></div>
-        <div class="ex"><span class="arr">→</span><div><h3>Cross-tool automation</h3><p>Connect systems that don't talk to each other, with credentials and permissions kept tight.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="about" style="padding-top:20px">
-    <div class="wrap contact" id="contact">
-      <div class="reveal">
-        <p class="sec-label"><b>05</b> About</p>
-        <h2>A small studio that builds carefully</h2>
-        <p class="body">Foundry Agent Labs is an Ontario-registered software business. We build AI agents, agentic workflows, custom software, MCP and API integrations, and monday.com solutions for teams that want automation they can trust and understand.</p>
-        <p class="small" style="margin-top:18px">Business registration completed in Ontario, Canada.</p>
-      </div>
-      <div class="card reveal">
-        <h3>Let's talk about your project</h3>
-        <p>Tell us what you'd like to build or automate. We reply within one business day.</p>
-        <a href="#contact" class="pill" data-contact>Send us a message →</a>
-        <div class="email-row">
-          <span class="email-text" id="email-text">founder@foundryagentlabs.com</span>
-          <button type="button" class="copy-btn" data-copy="founder@foundryagentlabs.com" aria-live="polite">Copy</button>
-        </div>
-        <p class="small" style="margin:0">AI agent, software, integration and monday.com projects, AURA OS pilots, and partnerships.</p>
-      </div>
-    </div>
-  </section>
-</main>
-
-<div class="wrap">
-  <footer><span>© 2026 Foundry Agent Labs · Ontario, Canada</span><span>Contact: <a href="mailto:founder@foundryagentlabs.com">founder@foundryagentlabs.com</a></span></footer>
-</div>
-
-<div class="modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title" hidden>
-  <div class="modal-box">
-    <button type="button" class="modal-close" aria-label="Close" data-close>×</button>
-    <div id="contact-form-wrap">
-      <p class="sec-label" style="margin:0">Start a conversation</p>
-      <h2 id="contact-title">What can we build for you?</h2>
-      <p class="lede">Choose what you need. Your message goes straight to the founder.</p>
-      <form id="contact-form" novalidate>
-        <fieldset>
-          <legend>I'm interested in</legend>
-          <div class="chips">
-            <label class="chip"><input type="radio" name="topic" value="ai-agents" required><span>AI agents</span></label>
-            <label class="chip"><input type="radio" name="topic" value="agentic-workflows"><span>Agentic workflows</span></label>
-            <label class="chip"><input type="radio" name="topic" value="software"><span>Software / app</span></label>
-            <label class="chip"><input type="radio" name="topic" value="integrations"><span>MCP / integrations</span></label>
-            <label class="chip"><input type="radio" name="topic" value="monday"><span>monday.com</span></label>
-            <label class="chip"><input type="radio" name="topic" value="support"><span>Ongoing support</span></label>
-            <label class="chip"><input type="radio" name="topic" value="aura-pilot"><span>AURA OS pilot</span></label>
-            <label class="chip"><input type="radio" name="topic" value="not-sure"><span>Not sure yet</span></label>
-          </div>
-        </fieldset>
-        <div class="fields">
-          <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required maxlength="100"></div>
-          <div class="field"><label for="cf-email">Work email</label><input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
-          <div class="field"><label for="cf-company">Company <span style="color:var(--muted);font-weight:400">(optional)</span></label><input id="cf-company" name="company" autocomplete="organization" maxlength="150"></div>
-          <div class="field"><label for="cf-timeline">Timeline</label>
-            <select id="cf-timeline" name="timeline"><option value="">Select…</option><option>As soon as possible</option><option>Within 1–3 months</option><option>3+ months</option><option>Just exploring</option></select></div>
-          <div class="field full"><label for="cf-message">What do you want to build or automate?</label><textarea id="cf-message" name="message" required maxlength="5000" placeholder="An AI agent that qualifies leads from our website and books calls in our CRM"></textarea></div>
-        </div>
-        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div id="cf-turnstile"></div>
-        <div class="form-actions">
-          <p class="small" style="margin:0;max-width:300px">We use your details only to reply to this enquiry.</p>
-          <button class="pill" type="submit">Send message →</button>
-        </div>
-        <p class="form-msg" id="cf-msg" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-    <div class="form-done" id="contact-done" hidden>
-      <div class="big">Thank you.</div>
-      <h2 style="font-size:30px">Message sent</h2>
-      <p class="lede">We'll get back to you within one business day.</p>
-      <button type="button" class="pill ghost" data-close>Close</button>
-    </div>
-  </div>
-</div>
-
-<script>
-(() => {
-  // Mobile menu
-  const btn = document.querySelector('.menu-btn'), links = document.getElementById('navlinks');
-  btn.addEventListener('click', () => { const o = links.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
-  links.addEventListener('click', e => { if (e.target.closest('a')) { links.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
-
-  // Copy email
-  document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied ✓'; }
-    catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('email-text')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected'; }
-    setTimeout(() => { b.textContent = 'Copy'; }, 2000);
-  }));
-
-  // Contact modal + form
-  const modal = document.getElementById('contact-modal');
-  const form = document.getElementById('contact-form');
-  const msg = document.getElementById('cf-msg');
-  const done = document.getElementById('contact-done'), wrap = document.getElementById('contact-form-wrap');
-  const tsKey = (document.querySelector('meta[name="turnstile-sitekey"]') || {}).content || '';
-  let lastFocus = null, openedAt = 0, tsLoaded = false;
-
-  const loadTurnstile = () => {
-    if (!tsKey || tsLoaded) return; tsLoaded = true;
-    window.onTsLoad = () => turnstile.render('#cf-turnstile', { sitekey: tsKey, theme: 'light' });
-    const sc = document.createElement('script');
-    sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTsLoad&render=explicit'; sc.async = true;
-    document.head.appendChild(sc);
-  };
-  const openModal = topic => {
-    lastFocus = document.activeElement; openedAt = Date.now();
-    modal.hidden = false; modal.classList.add('open'); document.body.style.overflow = 'hidden';
-    if (topic) { const r = form.querySelector(`input[name="topic"][value="${topic}"]`); if (r) r.checked = true; }
-    loadTurnstile();
-    setTimeout(() => (form.querySelector('input[name="topic"]:checked') ? form.querySelector('#cf-name') : form.querySelector('input[name="topic"]')).focus(), 50);
-  };
-  const closeModal = () => {
-    modal.classList.remove('open'); modal.hidden = true; document.body.style.overflow = '';
-    if (!done.hidden) { done.hidden = true; wrap.hidden = false; form.reset(); msg.textContent = ''; }
-    if (lastFocus) lastFocus.focus();
-  };
-  document.querySelectorAll('[data-contact]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openModal(el.dataset.contact); }));
-  modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-close]')) closeModal(); });
-  document.addEventListener('keydown', e => {
-    if (!modal.classList.contains('open')) return;
-    if (e.key === 'Escape') closeModal();
-    if (e.key === 'Tab') {
-      const f = [...modal.querySelectorAll('button,input,select,textarea,a[href]')].filter(x => !x.closest('[hidden]') && !x.closest('.hp') && x.offsetParent !== null);
-      const first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  <style>
+    :root {
+      --ink: #25241f;
+      --ink-2: #47443b;
+      --muted: #746f62;
+      --paper: #f4f0e8;
+      --paper-2: #fffdf8;
+      --paper-3: #e9e3d8;
+      --orange: #f08a52;
+      --orange-dark: #c95e2b;
+      --orange-soft: #ffd4bd;
+      --olive: #6b6558;
+      --dark: #2d2d28;
+      --green: #64866c;
+      --blue: #657e91;
+      --line: rgba(37, 36, 31, 0.14);
+      --line-light: rgba(255, 255, 255, 0.13);
+      --display: "Instrument Serif", Georgia, serif;
+      --body: "Inter", sans-serif;
+      --max: 1240px;
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 32px;
+      --shadow: 0 30px 80px rgba(37, 36, 31, 0.13);
     }
-  });
 
-  form.addEventListener('submit', async e => {
-    e.preventDefault(); msg.className = 'form-msg'; msg.textContent = '';
-    const d = Object.fromEntries(new FormData(form));
-    if (!d.topic) { msg.className = 'form-msg err'; msg.textContent = 'Please choose what you are interested in.'; return; }
-    if (!form.checkValidity()) { msg.className = 'form-msg err'; msg.textContent = 'Please fill in your name, a valid email and a short message.'; form.reportValidity(); return; }
-    d.elapsed = Date.now() - openedAt;
-    d.turnstileToken = (form.querySelector('[name="cf-turnstile-response"]') || {}).value || '';
-    const sb = form.querySelector('button[type="submit"]'); sb.disabled = true; sb.textContent = 'Sending…';
-    try {
-      const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.ok) throw new Error(j.error || 'Something went wrong.');
-      wrap.hidden = true; done.hidden = false; done.querySelector('button').focus();
-    } catch (err) {
-      msg.className = 'form-msg err';
-      msg.textContent = err.message + ' You can also email founder@foundryagentlabs.com directly.';
-      if (window.turnstile) turnstile.reset('#cf-turnstile');
-    } finally { sb.disabled = false; sb.textContent = 'Send message →'; }
-  });
+    * {
+      box-sizing: border-box;
+    }
 
-  // Scroll reveal
-  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-})();
-</script>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    ::selection {
+      background: var(--orange);
+      color: var(--ink);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1,
+    h2 {
+      margin-bottom: 20px;
+      font-family: var(--display);
+      font-weight: 400;
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+    }
+
+    h1 {
+      max-width: 890px;
+      font-size: clamp(4.1rem, 8vw, 8.5rem);
+    }
+
+    h2 {
+      max-width: 800px;
+      font-size: clamp(3.2rem, 6vw, 6.5rem);
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    svg {
+      display: block;
+    }
+
+    section {
+      scroll-margin-top: 90px;
+    }
+
+    .container {
+      width: min(calc(100% - 48px), var(--max));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      color: var(--olive);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    .eyebrow-light {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .section-copy {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+
+    .button {
+      position: relative;
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      overflow: hidden;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 700;
+      line-height: 1.15;
+      transition: color 200ms ease, background 200ms ease, border-color 200ms ease, transform 200ms ease;
+    }
+
+    .button::before {
+      position: absolute;
+      inset: 0;
+      background: var(--orange);
+      content: "";
+      transform: translateY(102%);
+      transition: transform 260ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    .button:hover::before {
+      transform: translateY(0);
+    }
+
+    .button:hover {
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .button > span,
+    .button > svg {
+      position: relative;
+      z-index: 1;
+    }
+
+    .button svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .button-light {
+      border-color: rgba(255, 255, 255, 0.2);
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .button-outline {
+      border-color: var(--line);
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .button-outline::before {
+      background: var(--paper-2);
+    }
+
+    .announcement {
+      padding: 9px 20px;
+      background: var(--dark);
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+    }
+
+    .announcement strong {
+      color: var(--orange-soft);
+    }
+
+    .header {
+      position: fixed;
+      z-index: 100;
+      top: 35px;
+      right: 0;
+      left: 0;
+      transition: top 250ms ease, background 250ms ease, border-color 250ms ease;
+    }
+
+    .header.scrolled {
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(244, 240, 232, 0.9);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .brand-mark svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      position: relative;
+      color: var(--ink-2);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .nav-link::after {
+      position: absolute;
+      right: 0;
+      bottom: -7px;
+      left: 0;
+      height: 1px;
+      background: var(--orange);
+      content: "";
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-button {
+      min-height: 43px;
+      padding: 10px 17px;
+      font-size: 0.8rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper-2);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .menu-toggle svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      padding: 155px 0 55px;
+      overflow: hidden;
+    }
+
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      opacity: 0.52;
+      background-image:
+        linear-gradient(rgba(37, 36, 31, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37, 36, 31, 0.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, black 25%, transparent 85%);
+      pointer-events: none;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: 20%;
+      right: -9%;
+      width: 640px;
+      height: 640px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 138, 82, 0.25), rgba(240, 138, 82, 0) 68%);
+      filter: blur(14px);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .hero .eyebrow {
+      justify-content: center;
+    }
+
+    .hero h1 {
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    .hero h1 em {
+      color: var(--orange-dark);
+      font-weight: 400;
+    }
+
+    .hero-subhead {
+      max-width: 720px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .proof-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 26px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .proof-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .proof-item svg {
+      width: 15px;
+      height: 15px;
+      color: var(--green);
+    }
+
+    .hero-stage {
+      position: relative;
+      width: min(1120px, 100%);
+      min-height: 455px;
+      margin: 68px auto 0;
+      perspective: 1400px;
+    }
+
+    .hero-window {
+      position: relative;
+      z-index: 3;
+      width: 74%;
+      margin: 0 auto;
+      overflow: hidden;
+      border: 1px solid rgba(37, 36, 31, 0.14);
+      border-radius: 22px;
+      background: rgba(255, 253, 248, 0.92);
+      box-shadow: var(--shadow);
+      transform: rotateX(2deg);
+      transition: transform 180ms ease-out;
+      backdrop-filter: blur(14px);
+    }
+
+    .window-bar {
+      display: flex;
+      height: 49px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .window-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--paper-3);
+    }
+
+    .window-dots span:first-child {
+      background: var(--orange);
+    }
+
+    .window-title {
+      color: var(--muted);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .window-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--green);
+      font-size: 0.64rem;
+      font-weight: 700;
+    }
+
+    .window-status::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      content: "";
+      animation: pulse 1.8s infinite;
+    }
+
+    .workflow-canvas {
+      position: relative;
+      height: 330px;
+      overflow: hidden;
+      background-image: radial-gradient(rgba(37, 36, 31, 0.12) 0.8px, transparent 0.8px);
+      background-size: 20px 20px;
+    }
+
+    .connector {
+      position: absolute;
+      z-index: 1;
+      top: 159px;
+      height: 2px;
+      overflow: hidden;
+      background: rgba(37, 36, 31, 0.16);
+    }
+
+    .connector::after {
+      position: absolute;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--orange), transparent);
+      content: "";
+      animation: flowLine 2.4s linear infinite;
+    }
+
+    .connector.one {
+      left: 22%;
+      width: 17%;
+    }
+
+    .connector.two {
+      left: 55%;
+      width: 17%;
+    }
+
+    .connector.three {
+      left: 39%;
+      width: 16%;
+    }
+
+    .node {
+      position: absolute;
+      z-index: 2;
+      width: 166px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper-2);
+      transition: border-color 180ms ease, transform 180ms ease;
+    }
+
+    .node:hover {
+      border-color: var(--orange);
+      transform: translateY(-4px);
+    }
+
+    .node-1 {
+      top: 112px;
+      left: 5%;
+    }
+
+    .node-2 {
+      top: 112px;
+      left: 39%;
+      border-color: rgba(240, 138, 82, 0.55);
+      background: #fff8f2;
+    }
+
+    .node-3 {
+      top: 112px;
+      right: 5%;
+    }
+
+    .node-icon {
+      display: grid;
+      width: 31px;
+      height: 31px;
+      margin-bottom: 23px;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--paper-3);
+      color: var(--olive);
+    }
+
+    .node-2 .node-icon {
+      background: var(--orange);
+      color: var(--ink);
+    }
+
+    .node-icon svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .node-kicker {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 0.57rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .node-title {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .node-state {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      color: var(--green);
+      font-size: 0.58rem;
+      font-weight: 600;
+    }
+
+    .node-state::before {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      content: "";
+    }
+
+    .packet {
+      position: absolute;
+      z-index: 3;
+      top: 154px;
+      width: 11px;
+      height: 11px;
+      border: 2px solid var(--paper-2);
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 0 5px rgba(240, 138, 82, 0.16);
+      animation: packetMove 6s cubic-bezier(.55,.05,.35,.95) infinite;
+    }
+
+    .floating-card {
+      position: absolute;
+      z-index: 4;
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.92);
+      box-shadow: 0 18px 45px rgba(37, 36, 31, 0.12);
+      backdrop-filter: blur(12px);
+    }
+
+    .floating-card-left {
+      bottom: 6px;
+      left: -2%;
+      width: 215px;
+      padding: 16px;
+      border-radius: 15px;
+      animation: floatOne 5s ease-in-out infinite;
+    }
+
+    .floating-card-right {
+      top: 42px;
+      right: -1%;
+      width: 210px;
+      padding: 15px;
+      border-radius: 15px;
+      animation: floatTwo 6s ease-in-out infinite;
+    }
+
+    .mini-label {
+      display: block;
+      margin-bottom: 11px;
+      color: var(--muted);
+      font-size: 0.57rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .approval-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .avatar {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--orange-soft);
+      color: var(--orange-dark);
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .approval-text strong {
+      display: block;
+      font-size: 0.72rem;
+    }
+
+    .approval-text span {
+      color: var(--muted);
+      font-size: 0.61rem;
+    }
+
+    .mini-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .mini-action {
+      flex: 1;
+      padding: 7px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.58rem;
+      font-weight: 700;
+    }
+
+    .mini-action.approve {
+      border-color: var(--green);
+      background: var(--green);
+      color: #fff;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .activity-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .activity-dot {
+      width: 7px;
+      height: 7px;
+      margin-top: 5px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .activity-item:nth-child(3) .activity-dot {
+      background: var(--orange);
+    }
+
+    .activity-copy strong {
+      display: block;
+      font-size: 0.64rem;
+    }
+
+    .activity-copy span {
+      color: var(--muted);
+      font-size: 0.56rem;
+    }
+
+    .marquee {
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--paper-2);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+
+    .marquee-track span {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 17px 28px;
+      color: var(--olive);
+      font-family: var(--display);
+      font-size: 1.35rem;
+      white-space: nowrap;
+    }
+
+    .marquee-track span::after {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      content: "";
+    }
+
+    .experience {
+      padding: clamp(100px, 12vw, 170px) 0;
+    }
+
+    .section-heading {
+      display: grid;
+      align-items: end;
+      grid-template-columns: 1fr 0.65fr;
+      gap: 45px;
+      margin-bottom: 70px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 0;
+    }
+
+    .experience-stack {
+      display: grid;
+      gap: 22px;
+    }
+
+    .experience-card {
+      position: relative;
+      display: grid;
+      min-height: 640px;
+      grid-template-columns: 0.72fr 1.28fr;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--paper-2);
+    }
+
+    .experience-card.dark {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .experience-card.orange {
+      background: var(--orange);
+    }
+
+    .experience-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(36px, 5vw, 68px);
+    }
+
+    .experience-number {
+      color: var(--orange-dark);
+      font-family: var(--display);
+      font-size: 1.65rem;
+    }
+
+    .dark .experience-number {
+      color: var(--orange-soft);
+    }
+
+    .experience-copy h3 {
+      max-width: 440px;
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 4vw, 4.3rem);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      line-height: 0.98;
+    }
+
+    .experience-copy p {
+      max-width: 440px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .dark .experience-copy p {
+      color: rgba(255, 255, 255, 0.57);
+    }
+
+    .experience-list {
+      display: grid;
+      gap: 10px;
+      margin: 30px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .experience-list li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .experience-list svg {
+      width: 15px;
+      height: 15px;
+      color: var(--orange-dark);
+    }
+
+    .dark .experience-list svg {
+      color: var(--orange-soft);
+    }
+
+    .demo-panel {
+      position: relative;
+      margin: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--paper);
+    }
+
+    .dark .demo-panel {
+      border-color: var(--line-light);
+      background: #22221e;
+    }
+
+    .demo-toolbar {
+      display: flex;
+      height: 55px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dark .demo-toolbar {
+      border-color: var(--line-light);
+    }
+
+    .demo-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.69rem;
+      font-weight: 700;
+    }
+
+    .demo-title span {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 1.8s infinite;
+    }
+
+    .demo-control {
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font-size: 0.6rem;
+      font-weight: 700;
+    }
+
+    .dark .demo-control {
+      border-color: var(--line-light);
+    }
+
+    .automation-canvas {
+      position: relative;
+      min-height: 545px;
+      overflow: hidden;
+      background-image: radial-gradient(rgba(37, 36, 31, 0.12) 0.8px, transparent 0.8px);
+      background-size: 22px 22px;
+    }
+
+    .automation-path {
+      position: absolute;
+      z-index: 1;
+      background: rgba(37, 36, 31, 0.16);
+    }
+
+    .path-h {
+      height: 2px;
+    }
+
+    .path-v {
+      width: 2px;
+    }
+
+    .path-a {
+      top: 110px;
+      left: 19%;
+      width: 24%;
+    }
+
+    .path-b {
+      top: 110px;
+      left: 43%;
+      width: 2px;
+      height: 130px;
+    }
+
+    .path-c {
+      top: 240px;
+      left: 43%;
+      width: 25%;
+    }
+
+    .path-d {
+      top: 240px;
+      left: 68%;
+      width: 2px;
+      height: 135px;
+    }
+
+    .path-e {
+      top: 375px;
+      left: 43%;
+      width: 25%;
+    }
+
+    .path-f {
+      top: 375px;
+      left: 19%;
+      width: 24%;
+    }
+
+    .flow-node {
+      position: absolute;
+      z-index: 2;
+      width: 145px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper-2);
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .flow-node:hover {
+      border-color: var(--orange);
+      transform: scale(1.03);
+    }
+
+    .flow-node small {
+      display: block;
+      margin-bottom: 15px;
+      color: var(--muted);
+      font-size: 0.54rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .flow-node strong {
+      display: block;
+      font-size: 0.7rem;
+    }
+
+    .flow-node em {
+      display: block;
+      margin-top: 5px;
+      color: var(--green);
+      font-size: 0.56rem;
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .flow-node.active {
+      border-color: var(--orange);
+      background: #fff7f1;
+    }
+
+    .fn-1 {
+      top: 70px;
+      left: 5%;
+    }
+
+    .fn-2 {
+      top: 70px;
+      left: 34%;
+    }
+
+    .fn-3 {
+      top: 200px;
+      right: 5%;
+    }
+
+    .fn-4 {
+      top: 335px;
+      right: 5%;
+    }
+
+    .fn-5 {
+      top: 335px;
+      left: 34%;
+    }
+
+    .fn-6 {
+      top: 335px;
+      left: 5%;
+    }
+
+    .flow-token {
+      position: absolute;
+      z-index: 4;
+      top: 104px;
+      left: 18%;
+      width: 13px;
+      height: 13px;
+      border: 2px solid var(--paper-2);
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 0 5px rgba(240, 138, 82, 0.18);
+      animation: automationRoute 8s linear infinite;
+    }
+
+    .automation-canvas.paused .flow-token,
+    .automation-canvas.paused .flow-node {
+      animation-play-state: paused;
+    }
+
+    .agent-demo {
+      display: grid;
+      min-height: 545px;
+      grid-template-columns: 0.7fr 1.3fr;
+    }
+
+    .agent-sidebar {
+      padding: 22px;
+      border-right: 1px solid var(--line-light);
+    }
+
+    .agent-sidebar-label {
+      margin-bottom: 15px;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .agent-task {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 7px;
+      padding: 11px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      color: rgba(255, 255, 255, 0.48);
+      font-size: 0.66rem;
+      font-weight: 600;
+    }
+
+    .agent-task.active {
+      border-color: rgba(240, 138, 82, 0.3);
+      background: rgba(240, 138, 82, 0.1);
+      color: #fff;
+    }
+
+    .agent-task span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .agent-task.active span {
+      background: var(--orange);
+    }
+
+    .agent-main {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 26px;
+      overflow: hidden;
+    }
+
+    .agent-goal {
+      padding: 17px;
+      border: 1px solid var(--line-light);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .agent-goal small {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--orange-soft);
+      font-size: 0.55rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .agent-goal strong {
+      font-size: 0.76rem;
+    }
+
+    .thinking {
+      position: relative;
+      display: grid;
+      gap: 12px;
+      margin: 25px 0;
+      padding-left: 24px;
+    }
+
+    .thinking::before {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 6px;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.14);
+      content: "";
+    }
+
+    .thought {
+      position: relative;
+      padding: 13px 15px;
+      border: 1px solid var(--line-light);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      opacity: 0.32;
+      transform: translateY(8px);
+      animation: thoughtReveal 8s infinite;
+    }
+
+    .thought::before {
+      position: absolute;
+      top: 17px;
+      left: -22px;
+      width: 9px;
+      height: 9px;
+      border: 2px solid #22221e;
+      border-radius: 50%;
+      background: var(--olive);
+      content: "";
+    }
+
+    .thought:nth-child(2) {
+      animation-delay: 1.7s;
+    }
+
+    .thought:nth-child(3) {
+      animation-delay: 3.4s;
+    }
+
+    .thought:nth-child(4) {
+      animation-delay: 5.1s;
+    }
+
+    .thought small {
+      display: block;
+      margin-bottom: 4px;
+      color: rgba(255, 255, 255, 0.38);
+      font-size: 0.51rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .thought strong {
+      display: block;
+      font-size: 0.67rem;
+    }
+
+    .agent-output {
+      margin-top: auto;
+      padding: 14px 16px;
+      border: 1px solid rgba(100, 134, 108, 0.5);
+      border-radius: 10px;
+      background: rgba(100, 134, 108, 0.1);
+    }
+
+    .agent-output span {
+      display: block;
+      color: #a8c2ad;
+      font-size: 0.58rem;
+      font-weight: 700;
+    }
+
+    .agent-output strong {
+      font-size: 0.69rem;
+    }
+
+    .integration-demo {
+      position: relative;
+      min-height: 545px;
+      overflow: hidden;
+    }
+
+    .integration-core {
+      position: absolute;
+      z-index: 4;
+      top: 50%;
+      left: 50%;
+      display: grid;
+      width: 164px;
+      height: 164px;
+      place-items: center;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      text-align: center;
+      transform: translate(-50%, -50%);
+    }
+
+    .integration-core::before,
+    .integration-core::after {
+      position: absolute;
+      border: 1px solid rgba(37, 36, 31, 0.13);
+      border-radius: 50%;
+      content: "";
+      animation: orbitPulse 3s ease-in-out infinite;
+    }
+
+    .integration-core::before {
+      inset: -38px;
+    }
+
+    .integration-core::after {
+      inset: -78px;
+      animation-delay: 1s;
+    }
+
+    .integration-core small {
+      display: block;
+      color: var(--orange-soft);
+      font-size: 0.54rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .integration-core strong {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--display);
+      font-size: 1.45rem;
+      font-weight: 400;
+    }
+
+    .app-node {
+      position: absolute;
+      z-index: 5;
+      display: grid;
+      width: 116px;
+      min-height: 80px;
+      place-items: center;
+      padding: 12px;
+      border: 1px solid rgba(37, 36, 31, 0.17);
+      border-radius: 12px;
+      background: var(--paper-2);
+      text-align: center;
+      animation: appFloat 5s ease-in-out infinite;
+    }
+
+    .app-node svg {
+      width: 22px;
+      height: 22px;
+      margin-bottom: 7px;
+      color: var(--orange-dark);
+    }
+
+    .app-node strong {
+      font-size: 0.64rem;
+    }
+
+    .app-node small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.51rem;
+    }
+
+    .app-1 {
+      top: 54px;
+      left: 8%;
+    }
+
+    .app-2 {
+      top: 54px;
+      right: 8%;
+      animation-delay: 0.8s;
+    }
+
+    .app-3 {
+      bottom: 55px;
+      right: 8%;
+      animation-delay: 1.6s;
+    }
+
+    .app-4 {
+      bottom: 55px;
+      left: 8%;
+      animation-delay: 2.4s;
+    }
+
+    .app-5 {
+      top: 50%;
+      left: 4%;
+      transform: translateY(-50%);
+      animation-delay: 3.2s;
+    }
+
+    .app-6 {
+      top: 50%;
+      right: 4%;
+      transform: translateY(-50%);
+      animation-delay: 4s;
+    }
+
+    .integration-line {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      left: 50%;
+      width: 2px;
+      height: 205px;
+      overflow: hidden;
+      background: rgba(37, 36, 31, 0.16);
+      transform-origin: top center;
+    }
+
+    .integration-line::after {
+      position: absolute;
+      top: -35%;
+      left: 0;
+      width: 100%;
+      height: 35%;
+      background: linear-gradient(to bottom, transparent, var(--orange), transparent);
+      content: "";
+      animation: travel 2.8s linear infinite;
+    }
+
+    .il-1 {
+      transform: rotate(42deg);
+    }
+
+    .il-2 {
+      transform: rotate(138deg);
+      animation-delay: 0.4s;
+    }
+
+    .il-3 {
+      transform: rotate(222deg);
+      animation-delay: 0.8s;
+    }
+
+    .il-4 {
+      transform: rotate(318deg);
+      animation-delay: 1.2s;
+    }
+
+    .il-5 {
+      transform: rotate(90deg);
+      animation-delay: 1.6s;
+    }
+
+    .il-6 {
+      transform: rotate(270deg);
+      animation-delay: 2s;
+    }
+
+    .method {
+      padding: clamp(100px, 12vw, 170px) 0;
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .method .section-copy {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: clamp(55px, 9vw, 130px);
+    }
+
+    .method-intro {
+      position: sticky;
+      top: 130px;
+      align-self: start;
+    }
+
+    .method-intro h2 {
+      font-size: clamp(3.4rem, 5vw, 5.5rem);
+    }
+
+    .method-steps {
+      border-top: 1px solid var(--line-light);
+    }
+
+    .method-step {
+      display: grid;
+      grid-template-columns: 70px 1fr auto;
+      gap: 24px;
+      padding: 31px 0;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .method-step > span {
+      color: var(--orange-soft);
+      font-family: var(--display);
+      font-size: 1.6rem;
+    }
+
+    .method-step h3 {
+      font-size: 1rem;
+    }
+
+    .method-step p {
+      max-width: 500px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.82rem;
+    }
+
+    .method-step svg {
+      width: 21px;
+      height: 21px;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 80px;
+    }
+
+    .principle {
+      min-height: 245px;
+      padding: 25px;
+      border: 1px solid var(--line-light);
+      border-radius: 14px;
+    }
+
+    .principle svg {
+      width: 25px;
+      height: 25px;
+      margin-bottom: 58px;
+      color: var(--orange-soft);
+    }
+
+    .principle h3 {
+      font-size: 0.88rem;
+    }
+
+    .principle p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.47);
+      font-size: 0.74rem;
+    }
+
+    .faq {
+      padding: clamp(100px, 12vw, 160px) 0;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 0.68fr 1fr;
+      gap: clamp(50px, 9vw, 130px);
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-question {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .faq-question svg {
+      width: 19px;
+      height: 19px;
+      transition: transform 180ms ease;
+    }
+
+    .faq-item.open .faq-question svg {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 280ms ease;
+    }
+
+    .faq-answer p {
+      max-width: 610px;
+      margin: 0;
+      padding: 0 36px 24px 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .contact {
+      padding: 0 0 32px;
+    }
+
+    .contact-shell {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(50px, 8vw, 105px);
+      border-radius: var(--radius-lg);
+      background: var(--orange);
+      text-align: center;
+    }
+
+    .contact-shell::before,
+    .contact-shell::after {
+      position: absolute;
+      border: 1px solid rgba(37, 36, 31, 0.15);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .contact-shell::before {
+      top: -210px;
+      left: -150px;
+      width: 500px;
+      height: 500px;
+    }
+
+    .contact-shell::after {
+      right: -230px;
+      bottom: -280px;
+      width: 640px;
+      height: 640px;
+    }
+
+    .contact-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact h2 {
+      max-width: 900px;
+      margin-right: auto;
+      margin-left: auto;
+      font-size: clamp(3.6rem, 7vw, 7.2rem);
+    }
+
+    .contact p {
+      max-width: 620px;
+      margin: 0 auto 28px;
+      color: rgba(37, 36, 31, 0.7);
+    }
+
+    .contact-note {
+      display: block;
+      margin-top: 17px;
+      color: rgba(37, 36, 31, 0.58);
+      font-size: 0.67rem;
+      font-weight: 700;
+    }
+
+    .footer {
+      padding: 64px 0 25px;
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(3, 0.55fr);
+      gap: 50px;
+      padding-bottom: 58px;
+    }
+
+    .footer-about p {
+      max-width: 390px;
+      margin-top: 20px;
+      color: rgba(255, 255, 255, 0.48);
+      font-size: 0.8rem;
+    }
+
+    .footer-column h3 {
+      margin-bottom: 17px;
+      color: var(--orange-soft);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.57);
+      font-size: 0.75rem;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      padding-top: 21px;
+      border-top: 1px solid var(--line-light);
+      color: rgba(255, 255, 255, 0.36);
+      font-size: 0.65rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 700ms ease, transform 700ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    @keyframes flowLine {
+      from { left: -45%; }
+      to { left: 110%; }
+    }
+
+    @keyframes packetMove {
+      0%, 8% { left: 18%; }
+      27% { left: 42%; }
+      45%, 54% { left: 48%; }
+      75% { left: 75%; }
+      100% { left: 82%; }
+    }
+
+    @keyframes floatOne {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
+      50% { transform: translate3d(0, -12px, 0) rotate(1deg); }
+    }
+
+    @keyframes floatTwo {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(1deg); }
+      50% { transform: translate3d(0, 11px, 0) rotate(-1deg); }
+    }
+
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes automationRoute {
+      0% { top: 104px; left: 18%; }
+      18% { top: 104px; left: 42%; }
+      34% { top: 234px; left: 42%; }
+      50% { top: 234px; left: 67%; }
+      66% { top: 369px; left: 67%; }
+      82% { top: 369px; left: 42%; }
+      100% { top: 369px; left: 18%; }
+    }
+
+    @keyframes thoughtReveal {
+      0%, 12% { opacity: 0.25; transform: translateY(8px); }
+      18%, 42% { opacity: 1; transform: translateY(0); }
+      52%, 100% { opacity: 0.3; transform: translateY(0); }
+    }
+
+    @keyframes orbitPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.97); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+
+    @keyframes appFloat {
+      0%, 100% { margin-top: 0; }
+      50% { margin-top: -9px; }
+    }
+
+    @keyframes travel {
+      from { top: -35%; }
+      to { top: 110%; }
+    }
+
+    @media (max-width: 1020px) {
+      .header {
+        top: 34px;
+      }
+
+      .hero-window {
+        width: 82%;
+      }
+
+      .experience-card {
+        grid-template-columns: 0.82fr 1.18fr;
+      }
+
+      .integration-core {
+        width: 142px;
+        height: 142px;
+      }
+
+      .app-node {
+        width: 100px;
+      }
+    }
+
+    @media (max-width: 840px) {
+      .container {
+        width: min(calc(100% - 30px), var(--max));
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 91px;
+        right: 15px;
+        left: 15px;
+        display: none;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--paper-2);
+        box-shadow: var(--shadow);
+      }
+
+      .header:not(.scrolled) .nav-links {
+        top: 126px;
+      }
+
+      .nav-links.open {
+        display: grid;
+      }
+
+      .nav-link {
+        padding: 7px 2px;
+        font-size: 0.95rem;
+      }
+
+      .menu-toggle {
+        display: grid;
+      }
+
+      .hero {
+        padding-top: 150px;
+      }
+
+      .hero-stage {
+        min-height: 510px;
+      }
+
+      .hero-window {
+        width: 96%;
+      }
+
+      .floating-card-left {
+        left: 0;
+      }
+
+      .floating-card-right {
+        top: auto;
+        right: 0;
+        bottom: -30px;
+      }
+
+      .section-heading,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        gap: 10px;
+      }
+
+      .experience-card {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-copy {
+        min-height: 430px;
+      }
+
+      .demo-panel {
+        min-height: 560px;
+      }
+
+      .method-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .method-intro {
+        position: static;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .footer-about {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .announcement {
+        font-size: 0.62rem;
+      }
+
+      .header {
+        top: 32px;
+      }
+
+      .nav {
+        min-height: 68px;
+      }
+
+      .brand {
+        font-size: 0.82rem;
+      }
+
+      h1 {
+        font-size: clamp(3.7rem, 18vw, 5.5rem);
+      }
+
+      h2 {
+        font-size: clamp(3rem, 14vw, 4.4rem);
+      }
+
+      .hero {
+        padding: 130px 0 40px;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+      }
+
+      .proof-line {
+        align-items: center;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .hero-stage {
+        min-height: 560px;
+        margin-top: 45px;
+      }
+
+      .hero-window {
+        width: 100%;
+      }
+
+      .workflow-canvas {
+        height: 400px;
+      }
+
+      .node {
+        width: 126px;
+        padding: 10px;
+      }
+
+      .node-1 {
+        top: 70px;
+        left: 4%;
+      }
+
+      .node-2 {
+        top: 210px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .node-2:hover {
+        transform: translateX(-50%) translateY(-4px);
+      }
+
+      .node-3 {
+        top: 70px;
+        right: 4%;
+      }
+
+      .connector,
+      .packet {
+        display: none;
+      }
+
+      .floating-card-left {
+        bottom: -25px;
+        width: 195px;
+      }
+
+      .floating-card-right {
+        display: none;
+      }
+
+      .experience-card {
+        min-height: 0;
+        border-radius: 22px;
+      }
+
+      .experience-copy {
+        min-height: 420px;
+        padding: 34px 25px;
+      }
+
+      .demo-panel {
+        min-height: 520px;
+        margin: 8px;
+      }
+
+      .automation-canvas {
+        min-height: 500px;
+      }
+
+      .flow-node {
+        width: 113px;
+        padding: 9px;
+      }
+
+      .fn-1 { top: 50px; left: 4%; }
+      .fn-2 { top: 50px; left: auto; right: 4%; }
+      .fn-3 { top: 200px; right: 4%; }
+      .fn-4 { top: 350px; right: 4%; }
+      .fn-5 { top: 350px; left: 4%; }
+      .fn-6 { top: 200px; left: 4%; }
+
+      .automation-path,
+      .flow-token {
+        display: none;
+      }
+
+      .agent-demo {
+        grid-template-columns: 1fr;
+      }
+
+      .agent-sidebar {
+        display: none;
+      }
+
+      .agent-main {
+        min-height: 510px;
+        padding: 18px;
+      }
+
+      .integration-demo {
+        min-height: 510px;
+      }
+
+      .integration-core {
+        width: 122px;
+        height: 122px;
+      }
+
+      .integration-core::after {
+        inset: -55px;
+      }
+
+      .integration-line {
+        height: 180px;
+      }
+
+      .app-node {
+        width: 88px;
+        min-height: 70px;
+        padding: 8px;
+      }
+
+      .app-1,
+      .app-4 {
+        left: 3%;
+      }
+
+      .app-2,
+      .app-3 {
+        right: 3%;
+      }
+
+      .app-5,
+      .app-6 {
+        display: none;
+      }
+
+      .method-step {
+        grid-template-columns: 47px 1fr;
+      }
+
+      .method-step > svg {
+        display: none;
+      }
+
+      .principles {
+        grid-template-columns: 1fr;
+      }
+
+      .principle {
+        min-height: 190px;
+      }
+
+      .principle svg {
+        margin-bottom: 35px;
+      }
+
+      .contact-shell {
+        padding: 65px 24px;
+        border-radius: 22px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-about {
+        grid-column: 1 / -1;
+      }
+
+      .footer-bottom {
+        display: grid;
+      }
+    }
+
+
+    /* ===== Additions ===== */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .skip-link{position:absolute;left:-999px;top:8px;z-index:300;padding:10px 16px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700}
+    .skip-link:focus{left:12px}
+    :focus-visible{outline:2px solid var(--orange-dark);outline-offset:3px}
+    .ill-tag{display:inline-flex;align-items:center;padding:4px 9px;border:1px dashed var(--line);border-radius:999px;color:var(--muted);font-size:.62rem;font-weight:700;letter-spacing:.04em}
+    .dark .ill-tag{border-color:var(--line-light);color:rgba(255,255,255,.55)}
+    .toolbar-right{display:flex;align-items:center;gap:8px}
+
+    /* Services grid */
+    .services{padding:0 0 clamp(100px,12vw,160px)}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .service{display:flex;flex-direction:column;min-height:300px;padding:28px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--paper-2);transition:border-color 200ms ease,transform 200ms ease}
+    .service:hover{border-color:var(--orange);transform:translateY(-4px)}
+    .service-icon{display:grid;width:44px;height:44px;margin-bottom:34px;place-items:center;border-radius:12px;background:var(--paper-3);color:var(--orange-dark)}
+    .service-icon svg{width:21px;height:21px}
+    .service h3{font-family:var(--display);font-size:1.9rem;font-weight:400;letter-spacing:-.02em;line-height:1.05}
+    .service p{margin:0 0 22px;color:var(--muted);font-size:.9rem}
+    .service-link{display:inline-flex;align-items:center;gap:7px;margin-top:auto;font-size:.82rem;font-weight:700}
+    .service-link svg{width:15px;height:15px;transition:transform 180ms ease}
+    .service-link:hover{color:var(--orange-dark)}
+    .service-link:hover svg{transform:translateX(3px)}
+    .trademark-note{margin-top:22px;color:var(--muted);font-size:.74rem}
+
+    /* Who we work with */
+    .industries{padding:0 0 clamp(100px,12vw,160px)}
+    .industry-list{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+    .industry{padding:28px 26px 8px 0;border-right:1px solid var(--line);margin-right:26px}
+    .industry:last-child{border-right:0;margin-right:0}
+    .industry h3{font-family:var(--display);font-size:1.7rem;font-weight:400;letter-spacing:-.02em;line-height:1.05}
+    .industry p{margin:0;color:var(--muted);font-size:.86rem}
+
+    /* AURA OS */
+    .aura{padding:clamp(100px,12vw,160px) 0 0}
+    .aura .experience-card{min-height:560px}
+    .aura .demo-panel{display:flex;flex-direction:column}
+    .aura .aura-canvas{flex:1}
+    .aura-badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:6px 12px;border:1px solid var(--orange);border-radius:999px;color:var(--orange-dark);font-size:.7rem;font-weight:700}
+    .aura-badge::before{width:7px;height:7px;border-radius:50%;background:var(--orange);content:""}
+    .aura-fine{margin-top:18px;color:var(--muted);font-size:.74rem}
+    .aura-canvas{position:relative;display:grid;min-height:470px;grid-template-columns:repeat(2,1fr);gap:16px;padding:34px;align-content:center;background-image:radial-gradient(rgba(37,36,31,.12) .8px,transparent .8px);background-size:22px 22px}
+    .aura-step{position:relative;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2)}
+    .aura-step small{display:block;margin-bottom:14px;color:var(--muted);font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .aura-step strong{display:block;font-family:var(--display);font-size:1.5rem;font-weight:400;line-height:1}
+    .aura-step span{display:block;margin-top:6px;color:var(--muted);font-size:.74rem}
+    .aura-step.person{border-color:var(--orange);background:#fff7f1}
+    .aura-step.person small{color:var(--orange-dark)}
+    .aura-loop{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:.74rem;font-weight:600}
+    .aura-loop i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+
+    /* Contact extras */
+    .email-row{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 8px 8px 16px;border:1px solid rgba(37,36,31,.25);border-radius:999px;background:rgba(255,253,248,.45);font-weight:600;font-size:.9rem}
+    .email-text{user-select:all;word-break:break-all}
+    .copy-btn{padding:6px 12px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;font-size:.75rem;font-weight:700}
+    .copy-btn:hover{background:var(--ink);color:#fff}
+    .contact-note a{border-bottom:1px solid currentColor}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(37,36,31,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+    .modal.open{display:flex}
+    .modal-box{position:relative;width:100%;max-width:660px;max-height:calc(100vh - 40px);overflow:auto;padding:36px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--paper);box-shadow:var(--shadow);animation:pop .22s ease-out}
+    @keyframes pop{from{opacity:0;transform:translateY(10px)}}
+    .modal-close{position:absolute;top:16px;right:16px;display:grid;width:40px;height:40px;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--paper-2);color:var(--ink);cursor:pointer;font-size:1.3rem;line-height:1}
+    .modal h2{font-size:clamp(2.4rem,5vw,3.4rem);margin-bottom:10px}
+    .modal .lede{margin:0 0 24px;color:var(--muted);font-size:.95rem}
+    .modal fieldset{margin:0 0 22px;padding:0;border:0}
+    .modal legend{margin-bottom:10px;font-size:.8rem;font-weight:700}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{position:relative}
+    .chip input{position:absolute;opacity:0;pointer-events:none}
+    .chip span{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper-2);cursor:pointer;font-size:.84rem;font-weight:600;transition:all 150ms ease}
+    .chip span:hover{border-color:var(--orange)}
+    .chip input:checked + span{border-color:var(--ink);background:var(--ink);color:#fff}
+    .chip input:focus-visible + span{outline:2px solid var(--orange-dark);outline-offset:3px}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field{display:flex;flex-direction:column;gap:6px}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:.8rem;font-weight:700}
+    .field input,.field select,.field textarea{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);color:var(--ink);outline:none;font-size:.95rem}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink)}
+    .field textarea{min-height:120px;resize:vertical}
+    .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+    .form-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+    .form-fine{max-width:300px;margin:0;color:var(--muted);font-size:.74rem}
+    .form-fine a{border-bottom:1px solid currentColor}
+    .form-msg{min-height:20px;margin:14px 0 0;font-size:.85rem}
+    .form-msg.err{color:#b42318}
+    .form-done{padding:30px 10px;text-align:center}
+    .form-done .big{display:grid;width:64px;height:64px;margin:0 auto 18px;place-items:center;border-radius:50%;background:var(--orange);font-size:1.6rem}
+    button.button[disabled]{cursor:wait;opacity:.65}
+    .footer-bottom a{border-bottom:1px solid rgba(255,255,255,.25)}
+    .footer-bottom a:hover{color:#fff}
+
+    /* Readability: minimum sizes in the illustrative mocks */
+    .node-kicker,.mini-label,.flow-node small,.agent-sidebar-label,.agent-goal small,.thought small,.integration-core small,.app-node small{font-size:.62rem}
+    .node-state,.mini-action,.flow-node em,.activity-copy span,.agent-output span,.window-status,.window-title{font-size:.64rem}
+    .activity-copy strong,.app-node strong{font-size:.7rem}
+    .approval-text span{font-size:.66rem}
+
+    @media (max-width:1020px){.services-grid{grid-template-columns:repeat(2,1fr)}.industry-list{grid-template-columns:repeat(2,1fr)}.industry{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding-bottom:22px}}
+    @media (max-width:840px){.aura-canvas{grid-template-columns:1fr 1fr;padding:20px}}
+    @media (max-width:620px){.services-grid,.industry-list,.fields{grid-template-columns:1fr}.aura-canvas{grid-template-columns:1fr}.modal-box{padding:26px 18px;border-radius:22px}.email-row{flex-wrap:wrap;justify-content:center;border-radius:18px}}
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#top">Skip to content</a>
+  <div class="announcement">
+    Ontario, Canada · <strong>AI agents, custom software and automation</strong>
+  </div>
+
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Foundry Agent Labs home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 18V6h12M6 12h8M6 18h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Foundry Agent Labs
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#process">How we work</a>
+        <a class="nav-link" href="#aura">AURA OS</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="button nav-button" href="#contact" data-contact>
+          <span>Map your workflow</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M14 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <svg id="menuIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid-lines"></div>
+      <div class="hero-glow"></div>
+
+      <div class="container hero-content">
+        <div class="eyebrow">Carefully built · Human controlled</div>
+
+        <h1>
+          AI agents that take <em>real work</em> off your plate.
+        </h1>
+
+        <p class="hero-subhead">
+          We design agents, workflows and custom software that understand the goal, use the tools you approve and bring in a person when a decision matters.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button" href="#contact" data-contact>
+            <span>Map your first workflow</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M14 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </a>
+
+          <a class="button button-outline" href="#capabilities">
+            <span>Explore the system</span>
+          </a>
+        </div>
+
+        <div class="proof-line">
+          <span class="proof-item">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Start with one useful workflow
+          </span>
+
+          <span class="proof-item">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Human approval points
+          </span>
+
+          <span class="proof-item">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Traceable actions
+          </span>
+        </div>
+
+        <p class="sr-only">Illustration: an example inquiry workflow where an AI agent gathers context and drafts a response, then waits for a person to approve it.</p>
+        <div class="hero-stage" id="heroStage" aria-hidden="true">
+          <div class="hero-window" id="heroWindow">
+            <div class="window-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="window-title">Inquiry agent · Live workflow</span>
+              <span class="toolbar-right"><span class="ill-tag">Illustrative example</span><span class="window-status">Running</span></span>
+            </div>
+
+            <div class="workflow-canvas">
+              <div class="connector one"></div>
+              <div class="connector two"></div>
+              <div class="connector three"></div>
+              <div class="packet"></div>
+
+              <article class="node node-1">
+                <span class="node-icon">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4 5h16v14H4zM4 7l8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="node-kicker">Trigger</span>
+                <strong class="node-title">New inquiry</strong>
+                <span class="node-state">Received</span>
+              </article>
+
+              <article class="node node-2">
+                <span class="node-icon">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="node-kicker">AI agent</span>
+                <strong class="node-title">Gather context</strong>
+                <span class="node-state">Processing</span>
+              </article>
+
+              <article class="node node-3">
+                <span class="node-icon">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M5 5h14v14H5zM8 9h8M8 12h8M8 15h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="node-kicker">Output</span>
+                <strong class="node-title">Draft response</strong>
+                <span class="node-state">Ready</span>
+              </article>
+            </div>
+          </div>
+
+          <aside class="floating-card floating-card-left">
+            <span class="mini-label">Human checkpoint</span>
+            <div class="approval-row">
+              <span class="avatar">ML</span>
+              <span class="approval-text">
+                <strong>Approval needed</strong>
+                <span>External reply is ready</span>
+              </span>
+            </div>
+            <div class="mini-actions">
+              <span class="mini-action" style="text-align:center">Review</span>
+              <span class="mini-action approve" style="text-align:center">Approve</span>
+            </div>
+          </aside>
+
+          <aside class="floating-card floating-card-right">
+            <span class="mini-label">Live activity</span>
+
+            <div class="activity-item">
+              <span class="activity-dot"></span>
+              <span class="activity-copy">
+                <strong>CRM checked</strong>
+                <span>Customer record found</span>
+              </span>
+            </div>
+
+            <div class="activity-item">
+              <span class="activity-dot"></span>
+              <span class="activity-copy">
+                <strong>Request classified</strong>
+                <span>Support · Billing</span>
+              </span>
+            </div>
+
+            <div class="activity-item">
+              <span class="activity-dot"></span>
+              <span class="activity-copy">
+                <strong>Person notified</strong>
+                <span>Waiting for approval</span>
+              </span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>AI agents</span>
+        <span>Agentic workflows</span>
+        <span>Custom software</span>
+        <span>MCP servers</span>
+        <span>API integrations</span>
+        <span>monday.com solutions</span>
+        <span>Human control</span>
+        <span>AI agents</span>
+        <span>Agentic workflows</span>
+        <span>Custom software</span>
+        <span>MCP servers</span>
+        <span>API integrations</span>
+        <span>monday.com solutions</span>
+        <span>Human control</span>
+      </div>
+    </div>
+
+    <section class="experience" id="capabilities">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <div class="eyebrow">What we build</div>
+            <h2>Systems that work while your team works.</h2>
+          </div>
+
+          <p class="section-copy">
+            Each system combines judgement, predictable automation and human control differently. The three illustrative examples below show how the pieces fit together.
+          </p>
+        </div>
+
+        <div class="experience-stack">
+          <article class="experience-card reveal">
+            <div class="experience-copy">
+              <span class="experience-number">01</span>
+
+              <div>
+                <h3>Multi-step automation, without the mystery.</h3>
+                <p>
+                  AI handles interpretation and drafting. Reliable automation moves data and runs repeatable actions. People stay responsible for exceptions.
+                </p>
+
+                <ul class="experience-list">
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Visible steps and checkpoints
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Exceptions routed to a person
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Full record of what ran
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="demo-panel">
+              <div class="demo-toolbar">
+                <span class="demo-title"><span></span> Automation route</span>
+                <span class="toolbar-right"><span class="ill-tag">Illustrative</span><button class="demo-control" id="flowControl" type="button">Pause motion</button></span>
+              </div>
+
+              <div class="automation-canvas" id="automationCanvas" aria-hidden="true">
+                <div class="automation-path path-h path-a"></div>
+                <div class="automation-path path-v path-b"></div>
+                <div class="automation-path path-h path-c"></div>
+                <div class="automation-path path-v path-d"></div>
+                <div class="automation-path path-h path-e"></div>
+                <div class="automation-path path-h path-f"></div>
+                <div class="flow-token"></div>
+
+                <article class="flow-node fn-1">
+                  <small>01 · Trigger</small>
+                  <strong>Request arrives</strong>
+                  <em>Complete</em>
+                </article>
+
+                <article class="flow-node fn-2">
+                  <small>02 · Context</small>
+                  <strong>Check customer data</strong>
+                  <em>Complete</em>
+                </article>
+
+                <article class="flow-node fn-3 active">
+                  <small>03 · Reasoning</small>
+                  <strong>Classify request</strong>
+                  <em>Agent working</em>
+                </article>
+
+                <article class="flow-node fn-4">
+                  <small>04 · Checkpoint</small>
+                  <strong>Human approval</strong>
+                  <em>Required</em>
+                </article>
+
+                <article class="flow-node fn-5">
+                  <small>05 · Action</small>
+                  <strong>Update systems</strong>
+                  <em>Queued</em>
+                </article>
+
+                <article class="flow-node fn-6">
+                  <small>06 · Output</small>
+                  <strong>Prepare reply</strong>
+                  <em>Queued</em>
+                </article>
+              </div>
+            </div>
+          </article>
+
+          <article class="experience-card dark reveal">
+            <div class="experience-copy">
+              <span class="experience-number">02</span>
+
+              <div>
+                <h3>An agent that plans before it acts.</h3>
+                <p>
+                  Give it a goal, approved tools and clear limits. The agent plans the work, checks what it finds and escalates decisions that need a person.
+                </p>
+
+                <ul class="experience-list">
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Goal-oriented planning
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Approved tools only
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Clear escalation rules
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="demo-panel">
+              <div class="demo-toolbar">
+                <span class="demo-title"><span></span> Service request agent</span>
+                <span class="ill-tag">Illustrative</span>
+              </div>
+
+              <div class="agent-demo" aria-hidden="true">
+                <aside class="agent-sidebar">
+                  <div class="agent-sidebar-label">Work queue</div>
+                  <div class="agent-task active"><span></span> Request #1042</div>
+                  <div class="agent-task"><span></span> Request #1041</div>
+                  <div class="agent-task"><span></span> Request #1040</div>
+                  <div class="agent-task"><span></span> Request #1039</div>
+                </aside>
+
+                <div class="agent-main">
+                  <div class="agent-goal">
+                    <small>Assigned goal</small>
+                    <strong>Understand the request, gather context and prepare the next best action.</strong>
+                  </div>
+
+                  <div class="thinking">
+                    <article class="thought">
+                      <small>Step 01 · Understand</small>
+                      <strong>Identify intent and required information</strong>
+                    </article>
+
+                    <article class="thought">
+                      <small>Step 02 · Retrieve</small>
+                      <strong>Check the approved customer record</strong>
+                    </article>
+
+                    <article class="thought">
+                      <small>Step 03 · Decide</small>
+                      <strong>Compare the request against service rules</strong>
+                    </article>
+
+                    <article class="thought">
+                      <small>Step 04 · Escalate</small>
+                      <strong>Route the exception to the account owner</strong>
+                    </article>
+                  </div>
+
+                  <div class="agent-output">
+                    <span>Recommended next action</span>
+                    <strong>Request human review before sending the prepared response.</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="experience-card orange reveal">
+            <div class="experience-copy">
+              <span class="experience-number">03</span>
+
+              <div>
+                <h3>Connect the tools your work already depends on.</h3>
+                <p>
+                  MCP servers, APIs and webhooks give agents and applications safe, task-specific access to your business systems.
+                </p>
+
+                <ul class="experience-list">
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    CRM, inbox and project tools
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    MCP, APIs and webhooks
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Least-privilege access
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="demo-panel">
+              <div class="demo-toolbar">
+                <span class="demo-title"><span></span> Integration map</span>
+                <span class="ill-tag">Illustrative</span>
+              </div>
+
+              <div class="integration-demo" aria-hidden="true">
+                <div class="integration-line il-1"></div>
+                <div class="integration-line il-2"></div>
+                <div class="integration-line il-3"></div>
+                <div class="integration-line il-4"></div>
+                <div class="integration-line il-5"></div>
+                <div class="integration-line il-6"></div>
+
+                <div class="integration-core">
+                  <span>
+                    <small>Controlled access</small>
+                    <strong>Agent core</strong>
+                  </span>
+                </div>
+
+                <article class="app-node app-1">
+                  <span>
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M4 5h16v14H4zM4 7l8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                    </svg>
+                    <strong>Inbox</strong>
+                    <small>Read approved</small>
+                  </span>
+                </article>
+
+                <article class="app-node app-2">
+                  <span>
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <ellipse cx="12" cy="6" rx="7" ry="3" stroke="currentColor" stroke-width="1.7"/>
+                      <path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6" stroke="currentColor" stroke-width="1.7"/>
+                    </svg>
+                    <strong>CRM</strong>
+                    <small>Scoped records</small>
+                  </span>
+                </article>
+
+                <article class="app-node app-3">
+                  <span>
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M5 5h14v14H5zM8 9h8M8 12h8M8 15h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    </svg>
+                    <strong>Projects</strong>
+                    <small>Update tasks</small>
+                  </span>
+                </article>
+
+                <article class="app-node app-4">
+                  <span>
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M7 4h10v16H7zM10 8h4M10 12h4M10 16h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    </svg>
+                    <strong>monday.com</strong>
+                    <small>Board actions</small>
+                  </span>
+                </article>
+
+                <article class="app-node app-5">
+                  <span>
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    </svg>
+                    <strong>API</strong>
+                    <small>Safe actions</small>
+                  </span>
+                </article>
+
+                <article class="app-node app-6">
+                  <span>
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.7"/>
+                      <path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                    </svg>
+                    <strong>MCP</strong>
+                    <small>Agent tools</small>
+                  </span>
+                </article>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <div class="eyebrow">Services</div>
+            <h2>Everything we build.</h2>
+          </div>
+          <p class="section-copy">From a single automation to a full AI-powered application. We design it, build it, connect it to your tools and stay on to support it.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service reveal">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 8h8v8H8zM12 3v5M12 16v5M3 12h5M16 12h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <h3>AI agent development</h3>
+            <p>Custom agents that understand a goal, plan the steps, use approved tools and hand decisions to a person.</p>
+            <a class="service-link" href="#contact" data-contact="ai-agents">Discuss an agent <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+          </article>
+          <article class="service reveal">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="2.5" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="18" r="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 6H15a3 3 0 0 1 3 3v6.5M15.5 18H9a3 3 0 0 1-3-3V8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <h3>Agentic workflows</h3>
+            <p>Multi-step processes where AI handles judgement and reliable automation such as n8n and webhooks handles the rest.</p>
+            <a class="service-link" href="#contact" data-contact="agentic-workflows">Discuss a workflow <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+          </article>
+          <article class="service reveal">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M8 13l-2 2 2 2M16 13l2 2-2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Custom software and apps</h3>
+            <p>Web apps, internal tools, client portals and APIs built around how your business actually runs.</p>
+            <a class="service-link" href="#contact" data-contact="software">Discuss an app <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+          </article>
+          <article class="service reveal">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 7H6a3 3 0 0 0 0 6h3M15 7h3a3 3 0 0 1 0 6h-3M8 10h8M12 15v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <h3>MCP and API integrations</h3>
+            <p>MCP servers, APIs and webhooks that connect your CRM, inbox, project tools and data with scoped access.</p>
+            <a class="service-link" href="#contact" data-contact="integrations">Discuss an integration <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+          </article>
+          <article class="service reveal">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v5h-4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+            <h3>monday.com solutions</h3>
+            <p>Workflow setup, automations, admin configuration and governance, designed around how your team works.</p>
+            <a class="service-link" href="#contact" data-contact="monday">Discuss monday.com <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+          </article>
+          <article class="service reveal">
+            <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+            <h3>Ongoing support</h3>
+            <p>Monitoring, fixes and improvements after launch, so your systems keep working as the business changes.</p>
+            <a class="service-link" href="#contact" data-contact="support">Discuss support <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+          </article>
+        </div>
+        <p class="trademark-note">monday.com is a trademark of monday.com Ltd. Foundry Agent Labs is an independent service provider and is not affiliated with or endorsed by monday.com.</p>
+      </div>
+    </section>
+
+    <section class="industries" id="who">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <div class="eyebrow">Who we work with</div>
+            <h2>Built for teams with busy operations.</h2>
+          </div>
+          <p class="section-copy">If your team moves information between tools, chases follow-ups or repeats the same checks every day, there is usually a good first workflow to automate.</p>
+        </div>
+        <div class="industry-list reveal">
+          <article class="industry"><h3>Real estate</h3><p>Lead intake, follow-ups, listing and transaction coordination.</p></article>
+          <article class="industry"><h3>Home care and health services</h3><p>Scheduling, intake, staff coordination and routine reporting.</p></article>
+          <article class="industry"><h3>Professional services</h3><p>Client onboarding, document handling and project coordination.</p></article>
+          <article class="industry"><h3>Operations teams</h3><p>Back-office routines, approvals and cross-tool data entry.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="method" id="process">
+      <div class="container">
+        <div class="method-grid">
+          <div class="method-intro reveal">
+            <div class="eyebrow eyebrow-light">How we work</div>
+            <h2>One useful workflow first.</h2>
+            <p class="section-copy">
+              We get something working from end to end before expanding. No six-month plan before anything runs.
+            </p>
+          </div>
+
+          <div class="method-steps reveal">
+            <article class="method-step">
+              <span>01</span>
+              <div>
+                <h3>Map the real work</h3>
+                <p>Find the repeated steps, handoffs, delays and decisions that shape the workflow today.</p>
+              </div>
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 12h14M14 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </article>
+
+            <article class="method-step">
+              <span>02</span>
+              <div>
+                <h3>Design the controls</h3>
+                <p>Define approved tools, access limits, checkpoints, exceptions and expected outputs.</p>
+              </div>
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 12h14M14 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </article>
+
+            <article class="method-step">
+              <span>03</span>
+              <div>
+                <h3>Build and test</h3>
+                <p>Create the working system and test it against real cases, including the awkward ones.</p>
+              </div>
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 12h14M14 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </article>
+
+            <article class="method-step">
+              <span>04</span>
+              <div>
+                <h3>Monitor and improve</h3>
+                <p>Watch what runs, fix what breaks and adjust the system as your processes change.</p>
+              </div>
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 12h14M14 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </article>
+          </div>
+        </div>
+
+        <div class="principles reveal">
+          <article class="principle">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3 5 6v5c0 4.5 2.7 8.4 7 10 4.3-1.6 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.8"/>
+              <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <h3>Human-controlled</h3>
+            <p>Sensitive or irreversible actions can wait for explicit approval.</p>
+          </article>
+
+          <article class="principle">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M8 11V7a4 4 0 1 1 8 0v4M6 11h12v10H6z" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <h3>Scoped access</h3>
+            <p>Each system gets only the data and tools required for its assigned work.</p>
+          </article>
+
+          <article class="principle">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 5h14v14H5zM8 9h8M8 12h8M8 15h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <h3>Traceable actions</h3>
+            <p>Workflows can record what ran, which step acted and what changed.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="aura" id="aura">
+      <div class="container">
+        <article class="experience-card reveal">
+          <div class="experience-copy">
+            <span class="experience-number">AURA OS</span>
+            <div>
+              <span class="aura-badge">In development · not yet available</span>
+              <h3>Our own platform for accountable AI agents.</h3>
+              <p>AURA OS applies the same principles we bring to client work. A Commander sets the goal and limits, a Planner breaks it into tasks, an Executor runs them through approved tools, and a Review step verifies the result and brings in a person for anything risky.</p>
+              <div class="hero-actions" style="justify-content:flex-start;margin-top:26px">
+                <a class="button" href="#contact" data-contact="aura-pilot"><span>Ask about the pilot</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+              </div>
+              <p class="aura-fine">AURA OS is a development-stage product and is not yet commercially available. Descriptions reflect product direction, not a claim that every capability is production-ready.</p>
+            </div>
+          </div>
+          <div class="demo-panel">
+            <div class="demo-toolbar">
+              <span class="demo-title"><span></span> AURA OS · execution loop</span>
+              <span class="ill-tag">Concept</span>
+            </div>
+            <div class="aura-canvas">
+              <div class="aura-step"><small>01 · Commander</small><strong>Set the goal</strong><span>Scope, limits and success criteria</span></div>
+              <div class="aura-step"><small>02 · Planner</small><strong>Break it down</strong><span>Tasks, tools and checks</span></div>
+              <div class="aura-step"><small>03 · Executor</small><strong>Run the steps</strong><span>Approved tools only, every action logged</span></div>
+              <div class="aura-step person"><small>04 · Review</small><strong>Verify and approve</strong><span>A person signs off on anything risky</span></div>
+              <div class="aura-loop"><i></i> Results feed memory so the next run improves</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="container faq-grid">
+        <div class="reveal">
+          <div class="eyebrow">Before we start</div>
+          <h2>Clear answers. No mystery.</h2>
+          <p class="section-copy">
+            The first conversation is about the work and the business problem, not committing to a large system.
+          </p>
+        </div>
+
+        <div class="faq-list reveal">
+          <article class="faq-item open">
+            <button class="faq-question" type="button" aria-expanded="true">
+              Where should we start?
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Choose one repeated workflow with a clear beginning and end. Good candidates consume staff time, move information between tools or require the same checks every time.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              Does every workflow need AI?
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                No. Predictable steps are usually better handled by reliable automation. AI is most useful when the workflow requires interpretation, classification, drafting or another judgement-based task.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              Can a person approve work before it happens?
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Yes. Approval points can sit before sensitive, expensive, external or irreversible actions. Uncertain cases can be routed to a person instead of being completed automatically.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              Can you connect the tools we already use?
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Connections can use existing APIs, webhooks, MCP servers or custom integration work. Access is designed around the task rather than giving an agent unrestricted control.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              Do you work with monday.com?
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Yes. We set up boards and workflows, build automations, configure admin settings and permissions, and provide ongoing support. We are an independent service provider, not affiliated with monday.com.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              How is our data handled?
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Agents and integrations only get the access a task needs, credentials stay out of code, and sensitive actions can require approval. Our <a href="/privacy.html" style="border-bottom:1px solid currentColor">privacy policy</a> explains how we handle information sent through this site.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              Is AURA OS available today?
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Not yet. AURA OS is in development. If you are interested in an early pilot, mention it when you contact us.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              What happens after launch?
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>
+                We can monitor what was built, fix issues and improve the system as your team, tools and processes change.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-shell reveal">
+          <div class="contact-content">
+            <div class="eyebrow">Start with one workflow</div>
+            <h2>What work should your team stop repeating?</h2>
+            <p>
+              Tell us what happens today, which tools are involved and where the process gets stuck. We reply within one business day.
+            </p>
+
+            <a class="button button-light" href="#contact" data-contact>
+              <span>Map the workflow with us</span>
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 12h14M14 7l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </a>
+
+            <div>
+              <span class="email-row">
+                <span class="email-text" id="email-text">founder@foundryagentlabs.com</span>
+                <button type="button" class="copy-btn" data-copy="founder@foundryagentlabs.com" aria-live="polite">Copy</button>
+              </span>
+            </div>
+            <span class="contact-note">Ontario, Canada · Working with teams remotely · <a href="/privacy.html">Privacy policy</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M6 18V6h12M6 12h8M6 18h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            Foundry Agent Labs
+          </a>
+
+          <p>
+            AI agents, agentic workflows, custom software and integrations, built carefully and kept under human control.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Build</h3>
+          <div class="footer-links">
+            <a href="#services">AI agents</a>
+            <a href="#services">Workflows</a>
+            <a href="#services">Custom software</a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h3>Connect</h3>
+          <div class="footer-links">
+            <a href="#services">MCP servers</a>
+            <a href="#services">APIs</a>
+            <a href="#services">monday.com</a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h3>Company</h3>
+          <div class="footer-links">
+            <a href="#process">How we work</a>
+            <a href="#aura">AURA OS</a>
+            <a href="#faq">FAQ</a>
+            <a href="/privacy.html">Privacy policy</a>
+            <a href="mailto:founder@foundryagentlabs.com">founder@foundryagentlabs.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Foundry Agent Labs. Ontario, Canada.</span>
+        <span>Carefully built · Human controlled · <a href="/privacy.html">Privacy</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title" hidden>
+    <div class="modal-box">
+      <button type="button" class="modal-close" aria-label="Close" data-close>×</button>
+      <div id="contact-form-wrap">
+        <div class="eyebrow">Start with one workflow</div>
+        <h2 id="contact-title">What can we build for you?</h2>
+        <p class="lede">Choose what you need. Your message goes straight to the founder, and we reply within one business day.</p>
+        <form id="contact-form" novalidate>
+          <fieldset>
+            <legend>I'm interested in</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="topic" value="ai-agents" required><span>AI agents</span></label>
+              <label class="chip"><input type="radio" name="topic" value="agentic-workflows"><span>Agentic workflows</span></label>
+              <label class="chip"><input type="radio" name="topic" value="software"><span>Software / app</span></label>
+              <label class="chip"><input type="radio" name="topic" value="integrations"><span>MCP / integrations</span></label>
+              <label class="chip"><input type="radio" name="topic" value="monday"><span>monday.com</span></label>
+              <label class="chip"><input type="radio" name="topic" value="support"><span>Ongoing support</span></label>
+              <label class="chip"><input type="radio" name="topic" value="aura-pilot"><span>AURA OS pilot</span></label>
+              <label class="chip"><input type="radio" name="topic" value="not-sure"><span>Not sure yet</span></label>
+            </div>
+          </fieldset>
+          <div class="fields">
+            <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required maxlength="100"></div>
+            <div class="field"><label for="cf-email">Work email</label><input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+            <div class="field"><label for="cf-company">Company <span style="color:var(--muted);font-weight:400">(optional)</span></label><input id="cf-company" name="company" autocomplete="organization" maxlength="150"></div>
+            <div class="field"><label for="cf-timeline">Timeline</label>
+              <select id="cf-timeline" name="timeline"><option value="">Select…</option><option>As soon as possible</option><option>Within 1–3 months</option><option>3+ months</option><option>Just exploring</option></select></div>
+            <div class="field full"><label for="cf-message">What happens today, and where does it get stuck?</label><textarea id="cf-message" name="message" required maxlength="5000" placeholder="We copy every website inquiry into our CRM by hand and follow-ups slip through the cracks."></textarea></div>
+          </div>
+          <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div id="cf-turnstile"></div>
+          <div class="form-actions">
+            <p class="form-fine">We use your details only to reply to this enquiry. See our <a href="/privacy.html">privacy policy</a>.</p>
+            <button class="button" type="submit"><span>Send message</span></button>
+          </div>
+          <p class="form-msg" id="cf-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="form-done" id="contact-done" hidden>
+        <div class="big" aria-hidden="true">✓</div>
+        <h2>Message sent</h2>
+        <p class="lede">Thanks. We'll get back to you within one business day.</p>
+        <button type="button" class="button button-outline" data-close><span>Close</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const header = document.getElementById("header");
+    const menuToggle = document.getElementById("menuToggle");
+    const menuIcon = document.getElementById("menuIcon");
+    const navLinks = document.getElementById("navLinks");
+    const heroStage = document.getElementById("heroStage");
+    const heroWindow = document.getElementById("heroWindow");
+    const flowControl = document.getElementById("flowControl");
+    const automationCanvas = document.getElementById("automationCanvas");
+
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 30);
+    });
+
+    menuToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      document.body.classList.toggle("menu-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+
+      menuIcon.innerHTML = open
+        ? '<path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+        : '<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+    });
+
+    document.querySelectorAll(".nav-links a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        document.body.classList.remove("menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuIcon.innerHTML = '<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+      });
+    });
+
+    if (window.matchMedia("(pointer: fine)").matches) {
+      heroStage.addEventListener("mousemove", (event) => {
+        const bounds = heroStage.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+        heroWindow.style.transform =
+          `rotateX(${2 - y * 4}deg) rotateY(${x * 5}deg) translate3d(${x * 6}px, ${y * 4}px, 0)`;
+      });
+
+      heroStage.addEventListener("mouseleave", () => {
+        heroWindow.style.transform = "rotateX(2deg) rotateY(0deg) translate3d(0,0,0)";
+      });
+    }
+
+    flowControl.addEventListener("click", () => {
+      const paused = automationCanvas.classList.toggle("paused");
+      const animatedItems = automationCanvas.querySelectorAll(".flow-token");
+
+      animatedItems.forEach((item) => {
+        item.style.animationPlayState = paused ? "paused" : "running";
+      });
+
+      flowControl.textContent = paused ? "Resume motion" : "Pause motion";
+    });
+
+    document.querySelectorAll(".faq-question").forEach((button) => {
+      const item = button.closest(".faq-item");
+      const answer = item.querySelector(".faq-answer");
+
+      if (item.classList.contains("open")) {
+        answer.style.maxHeight = answer.scrollHeight + "px";
+      }
+
+      button.addEventListener("click", () => {
+        const wasOpen = item.classList.contains("open");
+
+        document.querySelectorAll(".faq-item").forEach((otherItem) => {
+          otherItem.classList.remove("open");
+          otherItem.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+          otherItem.querySelector(".faq-answer").style.maxHeight = null;
+        });
+
+        if (!wasOpen) {
+          item.classList.add("open");
+          button.setAttribute("aria-expanded", "true");
+          answer.style.maxHeight = answer.scrollHeight + "px";
+        }
+      });
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      observer.observe(element);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    window.addEventListener("resize", () => {
+      document.querySelectorAll(".faq-item.open .faq-answer").forEach((answer) => {
+        answer.style.maxHeight = answer.scrollHeight + "px";
+      });
+
+      if (window.innerWidth > 840) {
+        navLinks.classList.remove("open");
+        document.body.classList.remove("menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+    // ===== Copy email =====
+    document.querySelectorAll(".copy-btn").forEach((b) => b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied ✓"; }
+      catch { const r = document.createRange(); r.selectNodeContents(document.getElementById("email-text")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
+      setTimeout(() => { b.textContent = "Copy"; }, 2000);
+    }));
+
+    // ===== Contact modal + form =====
+    (() => {
+      const modal = document.getElementById("contact-modal");
+      const form = document.getElementById("contact-form");
+      const msg = document.getElementById("cf-msg");
+      const done = document.getElementById("contact-done"), wrap = document.getElementById("contact-form-wrap");
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const tsKey = (document.querySelector('meta[name="turnstile-sitekey"]') || {}).content || "";
+      let lastFocus = null, openedAt = 0, tsLoaded = false;
+
+      const loadTurnstile = () => {
+        if (!tsKey || tsLoaded) return; tsLoaded = true;
+        window.onTsLoad = () => turnstile.render("#cf-turnstile", { sitekey: tsKey, theme: "light" });
+        const sc = document.createElement("script");
+        sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTsLoad&render=explicit"; sc.async = true;
+        document.head.appendChild(sc);
+      };
+      const openModal = (topic) => {
+        lastFocus = document.activeElement; openedAt = Date.now();
+        modal.hidden = false; modal.classList.add("open"); document.body.style.overflow = "hidden";
+        if (topic) { const r = form.querySelector(`input[name="topic"][value="${topic}"]`); if (r) r.checked = true; }
+        loadTurnstile();
+        setTimeout(() => (form.querySelector('input[name="topic"]:checked') ? form.querySelector("#cf-name") : form.querySelector('input[name="topic"]')).focus(), 50);
+      };
+      const closeModal = () => {
+        modal.classList.remove("open"); modal.hidden = true; document.body.style.overflow = "";
+        if (!done.hidden) { done.hidden = true; wrap.hidden = false; form.reset(); msg.textContent = ""; }
+        if (lastFocus) lastFocus.focus();
+      };
+      document.querySelectorAll("[data-contact]").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); openModal(el.dataset.contact); }));
+      modal.addEventListener("click", (e) => { if (e.target === modal || e.target.closest("[data-close]")) closeModal(); });
+      document.addEventListener("keydown", (e) => {
+        if (!modal.classList.contains("open")) return;
+        if (e.key === "Escape") closeModal();
+        if (e.key === "Tab") {
+          const f = [...modal.querySelectorAll("button,input,select,textarea,a[href]")].filter((x) => !x.closest("[hidden]") && !x.closest(".hp") && x.offsetParent !== null);
+          const first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault(); msg.className = "form-msg"; msg.textContent = "";
+        const d = Object.fromEntries(new FormData(form));
+        if (!d.topic) { msg.className = "form-msg err"; msg.textContent = "Please choose what you are interested in."; return; }
+        if (!form.checkValidity()) { msg.className = "form-msg err"; msg.textContent = "Please fill in your name, a valid email and a short message."; form.reportValidity(); return; }
+        d.elapsed = Date.now() - openedAt;
+        d.turnstileToken = (form.querySelector('[name="cf-turnstile-response"]') || {}).value || "";
+        submitBtn.disabled = true; submitBtn.firstElementChild.textContent = "Sending…";
+        try {
+          const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || !j.ok) throw new Error(j.error || "Something went wrong.");
+          wrap.hidden = true; done.hidden = false; done.querySelector("button").focus();
+        } catch (err) {
+          msg.className = "form-msg err";
+          msg.textContent = err.message + " You can also email founder@foundryagentlabs.com directly.";
+          if (window.turnstile) turnstile.reset("#cf-turnstile");
+        } finally { submitBtn.disabled = false; submitBtn.firstElementChild.textContent = "Send message"; }
+      });
+    })();
+  </script>
 </body>
 </html>
