@@ -2161,6 +2161,12 @@
     .dark .ill-tag{border-color:var(--line-light);color:rgba(255,255,255,.55)}
     .toolbar-right{display:flex;align-items:center;gap:8px}
 
+    /* Automation connectors (drawn from real node positions) */
+    .auto-svg{position:absolute;inset:0;z-index:1;width:100%;height:100%;overflow:visible;pointer-events:none}
+    .auto-line{fill:none;stroke:rgba(37,36,31,.22);stroke-width:2;stroke-linejoin:round}
+    .auto-token{fill:var(--orange);stroke:var(--paper-2);stroke-width:2.5}
+    .automation-canvas .flow-node{z-index:2}
+
     /* Services grid */
     .services{padding:0 0 clamp(100px,12vw,160px)}
     .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -2537,13 +2543,7 @@
               </div>
 
               <div class="automation-canvas" id="automationCanvas" aria-hidden="true">
-                <div class="automation-path path-h path-a"></div>
-                <div class="automation-path path-v path-b"></div>
-                <div class="automation-path path-h path-c"></div>
-                <div class="automation-path path-v path-d"></div>
-                <div class="automation-path path-h path-e"></div>
-                <div class="automation-path path-h path-f"></div>
-                <div class="flow-token"></div>
+                <svg class="auto-svg" id="autoSvg" aria-hidden="true"><path class="auto-line" id="autoLine" d=""/><circle class="auto-token" r="6"><animateMotion id="autoMotion" dur="8s" repeatCount="indefinite" rotate="0"><mpath href="#autoLine"/></animateMotion></circle></svg>
 
                 <article class="flow-node fn-1">
                   <small>01 · Trigger</small>
@@ -3287,14 +3287,45 @@
       });
     }
 
+    // Draw automation connectors from the real box positions so they always line up
+    const autoSvg = document.getElementById("autoSvg");
+    const autoLine = document.getElementById("autoLine");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const drawConnectors = () => {
+      const c = automationCanvas.getBoundingClientRect();
+      if (!c.width) return;
+      const boxes = [...automationCanvas.querySelectorAll(".flow-node")].map((n) => {
+        const r = n.getBoundingClientRect();
+        return { l: r.left - c.left, t: r.top - c.top, r: r.right - c.left, b: r.bottom - c.top, cx: (r.left + r.right) / 2 - c.left, cy: (r.top + r.bottom) / 2 - c.top };
+      });
+      let d = "";
+      for (let i = 0; i < boxes.length - 1; i++) {
+        const a = boxes[i], z = boxes[i + 1];
+        const sameRow = Math.abs(a.cy - z.cy) < (a.b - a.t) / 2;
+        const sameCol = Math.abs(a.cx - z.cx) < (a.r - a.l) / 2;
+        let seg;
+        if (sameRow) {
+          const y = (Math.max(a.t, z.t) + Math.min(a.b, z.b)) / 2;
+          seg = z.cx > a.cx ? [[a.r, y], [z.l, y]] : [[a.l, y], [z.r, y]];
+        } else if (sameCol) {
+          const x = (Math.max(a.l, z.l) + Math.min(a.r, z.r)) / 2;
+          seg = z.cy > a.cy ? [[x, a.b], [x, z.t]] : [[x, a.t], [x, z.b]];
+        } else {
+          const sx = z.cx > a.cx ? a.r : a.l;
+          seg = [[sx, a.cy], [z.cx, a.cy], [z.cx, z.cy > a.cy ? z.t : z.b]];
+        }
+        d += (i === 0 ? "M" : "L") + seg.map((p) => p.map(Math.round).join(" ")).join(" L");
+      }
+      autoLine.setAttribute("d", d);
+    };
+    drawConnectors();
+    new ResizeObserver(drawConnectors).observe(automationCanvas);
+    if (document.fonts) document.fonts.ready.then(drawConnectors);
+    if (reduceMotion) autoSvg.pauseAnimations();
+
     flowControl.addEventListener("click", () => {
       const paused = automationCanvas.classList.toggle("paused");
-      const animatedItems = automationCanvas.querySelectorAll(".flow-token");
-
-      animatedItems.forEach((item) => {
-        item.style.animationPlayState = paused ? "paused" : "running";
-      });
-
+      paused ? autoSvg.pauseAnimations() : autoSvg.unpauseAnimations();
       flowControl.textContent = paused ? "Resume motion" : "Pause motion";
     });
 
