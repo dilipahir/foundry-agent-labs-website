@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Foundry Agent Labs | AI agents, workflows and custom software</title>
-  <meta name="description" content="Foundry Agent Labs builds AI agents, agentic workflows and the software around them: integrations, monday.com solutions, web and mobile apps. You approve what matters.">
+  <title>AI Agent Development and Custom Software | Foundry Agent Labs</title>
+  <meta name="description" content="Foundry Agent Labs builds AI agents, workflow automation, mobile apps, custom CRM systems, APIs and integrations for operations teams. Based in Ontario, working remotely.">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="canonical" href="https://foundryagentlabs.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -230,6 +230,35 @@
     .principles h3{margin-bottom:6px}
     .principles p{font-family:var(--serif);color:var(--ink-2);line-height:1.55}
 
+    /* Additions v5 */
+    .steps-3{grid-template-columns:repeat(3,1fr)}
+    .tag-note{margin-top:10px;display:inline-block;padding:3px 10px;border-radius:999px;background:var(--signal-soft);font-family:var(--sans)!important;font-size:.85rem!important;font-weight:700;color:var(--ink)!important}
+    .case{border:2px solid var(--ink);border-radius:6px;background:var(--paper-2)}
+    .case-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;padding:20px 24px;border-bottom:2px solid var(--ink)}
+    .case-head h3{font-size:1.35rem}
+    .case-grid{display:grid;grid-template-columns:repeat(2,1fr);margin:0}
+    .case-grid div{padding:20px 24px;border-bottom:1px solid var(--rule)}
+    .case-grid div:nth-child(odd){border-right:1px solid var(--rule)}
+    .case-grid div:nth-last-child(-n+2){border-bottom:0}
+    .case-grid dt{font-weight:700;margin-bottom:6px}
+    .case-grid dd{margin:0;font-family:var(--serif);font-size:1.02rem;line-height:1.6;color:var(--ink-2)}
+    .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .path{padding:24px;border:1.5px solid var(--ink);border-radius:6px;background:#fff}
+    .path h3{font-size:1.35rem;margin-bottom:8px}
+    .path p{font-family:var(--serif);color:var(--ink-2);line-height:1.55;margin-bottom:14px}
+    .path ul{list-style:none;padding:0;border-top:1px solid var(--rule)}
+    .path li{padding:9px 0;border-bottom:1px solid var(--rule);font-size:.95rem}
+    .paths-note{margin-top:22px;font-weight:700}
+    .trust{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:24px;border-top:2px solid var(--ink)}
+    .trust li{padding-top:18px}
+    .trust h3{margin-bottom:6px}
+    .trust p{font-family:var(--serif);color:var(--ink-2);line-height:1.55}
+    .lab-note{padding:28px 0}
+    .lab-note p{padding:16px 20px;border:1.5px dashed var(--rule);border-radius:6px;font-size:.95rem;color:var(--ink-2)}
+    @media (max-width:1080px){.trust{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:900px){.steps-3,.paths{grid-template-columns:1fr}.case-grid{grid-template-columns:1fr}.case-grid div:nth-child(odd){border-right:0}.case-grid div:nth-last-child(2){border-bottom:1px solid var(--rule)}.trust{grid-template-columns:1fr 1fr}}
+    @media (max-width:720px){.trust{grid-template-columns:1fr}}
+
     /* AURA */
     .aura{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
     .aura .prose{color:#C9D2DA}
@@ -349,11 +378,11 @@
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
       <nav class="navlinks" id="navlinks" aria-label="Primary">
         <a href="#lab">Workflow lab</a>
+        <a href="#work-together">How we work</a>
+        <a href="#example">Example project</a>
         <a href="#services">Services</a>
-        <a href="#process">How we work</a>
-        <a href="#aura">AURA OS</a>
         <a href="#faq">Questions</a>
-        <a class="btn" href="#contact" data-contact>Describe your workflow</a>
+        <a class="btn" href="#contact" data-contact>Map your first workflow</a>
       </nav>
     </div>
   </header>
@@ -362,12 +391,12 @@
     <div class="wrap hero">
       <div>
         <h1>AI agents that do the busywork and ask before anything important.</h1>
-        <p class="prose">We build agents, workflows and the software around them. You decide what they can touch, and you approve what goes out.</p>
+        <p class="prose">We build AI agents, connected workflows and custom software around how your business actually operates. You decide what each system can access, and a person approves anything sensitive.</p>
         <div class="hero-actions">
-          <a class="btn" href="#contact" data-contact>Describe your workflow</a>
+          <a class="btn" href="#contact" data-contact>Map your first workflow</a>
           <a class="link" href="#lab">Try the workflow lab</a>
         </div>
-        <p class="small hero-meta">Based in Ontario, Canada. Working with teams remotely.</p>
+        <p class="small hero-meta">For operations teams with repetitive work across several tools. Based in Ontario, working with teams remotely.</p>
       </div>
 
       <section class="order" aria-labelledby="order-title">
@@ -430,109 +459,111 @@
       </div>
     </section>
 
-    <section class="band" id="services" aria-labelledby="svc-title">
+
+
+
+
+    <section class="band" id="who" aria-labelledby="who-title">
       <div class="wrap">
         <div class="head">
-          <h2 id="svc-title">What we build</h2>
-          <p class="prose">Sometimes the answer is an agent. Sometimes it's an integration, a monday.com setup or a small app. We pick the simplest thing that solves the problem.</p>
+          <h2 id="who-title">Built for operations teams</h2>
+          <p class="prose">If your team copies information between tools, chases follow-ups or repeats the same checks every week, there's usually a good first workflow to automate. Some places we see it most:</p>
         </div>
-        <div class="svc-list">
-          <article class="svc-row">
-            <h3>AI agents</h3>
-            <div><span class="col-label">What you bring us</span><p>A task someone on your team repeats every day, like answering inquiries or triaging requests.</p></div>
-            <div><span class="col-label">What you get back</span><p>An agent that does the task with approved tools and asks a person before anything sensitive.</p></div>
-            <a class="link" href="#contact" data-contact="ai-agents">Discuss an agent</a>
+        <div class="who">
+          <div><h3>Real estate</h3><p>Lead capture from ads and social, follow-ups, showings and paperwork.</p></div>
+          <div><h3>Home care and health services</h3><p>Visit scheduling, intake, staff coordination and routine reports.</p></div>
+          <div><h3>Professional services</h3><p>Client onboarding, documents and project coordination.</p></div>
+          <div><h3>Back-office teams</h3><p>Approvals, recurring reports and data entry across tools.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="band alt" id="work-together" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="work-title">How we work together</h2>
+          <p class="prose">Every project starts small: one workflow, mapped properly, then one working system. We expand only once the first one earns its keep.</p>
+        </div>
+        <ol class="steps steps-3">
+          <li>
+            <h3>Workflow assessment</h3>
+            <p>We map one process your team repeats: the steps, tools, handoffs and where a person needs to approve. You get a recommended first build, the systems it needs, an initial scope, and an honest view of whether AI is needed at all.</p>
+            <p class="tag-note">Free when you go ahead with the project.</p>
+          </li>
+          <li>
+            <h3>First working system</h3>
+            <p>We build that one workflow or application end to end, connect it to your tools, and test it on your real cases, including the awkward ones, before anything goes live.</p>
+          </li>
+          <li>
+            <h3>Ongoing support</h3>
+            <p>Once it runs, we monitor it, fix what breaks and keep improving it as your team, tools and processes change.</p>
+          </li>
+        </ol>
+        <p style="margin-top:36px"><a class="btn" href="#contact" data-contact>Map your first workflow</a></p>
+      </div>
+    </section>
+    <section class="band" id="example" aria-labelledby="example-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="example-title">See the system, not just the promise</h2>
+          <p class="prose">A recent client project, with details anonymized. Before anything launches, you see the workflow, the access rules and where a person stays involved.</p>
+        </div>
+        <article class="case">
+          <div class="case-head">
+            <h3>Lead generation for an Ontario real estate brokerage</h3>
+            <span class="small">Client project, details anonymized</span>
+          </div>
+          <dl class="case-grid">
+            <div><dt>The problem</dt><dd>Leads came from three places: the brokerage's organic Instagram, its organic Facebook and its Meta lead ads. Each lead needed to reach the right agent quickly and be followed up consistently.</dd></div>
+            <div><dt>Systems connected</dt><dd>Instagram, Facebook and Meta lead ads, feeding the brokerage's CRM.</dd></div>
+            <div><dt>What we built</dt><dd>A lead workflow that brings every new lead from those sources into one place, so the team can see it, assign it and follow it up.</dd></div>
+            <div><dt>Consent built in</dt><dd>Only people who contacted the brokerage or submitted a lead form enter the workflow. No scraped or purchased lists, in line with Canada's anti-spam rules.</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+    <section class="band alt" id="services" aria-labelledby="svc-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="svc-title">Automate the work, build the software or connect the systems</h2>
+          <p class="prose">Bring us the process that is slow, repetitive or held together by manual handoffs. We'll find the simplest useful answer, whether that's an agent, an application, an integration or ordinary automation.</p>
+        </div>
+        <div class="paths">
+          <article class="path">
+            <h3>Automate the work</h3>
+            <p>Agents and workflows that take on repeated tasks and hand decisions to a person.</p>
+            <ul><li>AI agents</li><li>Agentic workflows</li><li>n8n and other reliable automation</li><li>Approval steps</li><li>Monitoring and activity records</li></ul>
           </article>
-          <article class="svc-row">
-            <h3>Agentic workflows</h3>
-            <div><span class="col-label">What you bring us</span><p>A process that crosses several tools and stalls at the handoffs.</p></div>
-            <div><span class="col-label">What you get back</span><p>A workflow where AI handles judgement and reliable automation, such as n8n, handles the rest, with a record of every step.</p></div>
-            <a class="link" href="#contact" data-contact="agentic-workflows">Discuss a workflow</a>
+          <article class="path">
+            <h3>Build the software</h3>
+            <p>Applications shaped around how your team sells, serves and delivers.</p>
+            <ul><li>Web applications</li><li>Mobile applications</li><li>Custom CRM systems</li><li>Websites and client portals</li><li>Internal tools</li></ul>
           </article>
-          <article class="svc-row">
-            <h3>Integrations and MCP</h3>
-            <div><span class="col-label">What you bring us</span><p>Tools that don't talk to each other: CRM, inbox, calendar, project boards, databases.</p></div>
-            <div><span class="col-label">What you get back</span><p>APIs, webhooks and MCP servers with access limited to what each task needs.</p></div>
-            <a class="link" href="#contact" data-contact="integrations">Discuss an integration</a>
-          </article>
-          <article class="svc-row">
-            <h3>monday.com</h3>
-            <div><span class="col-label">What you bring us</span><p>An account that grew messy, or a team about to move its work onto monday.com.</p></div>
-            <div><span class="col-label">What you get back</span><p>Boards, automations, admin settings and permissions set up around how your team works, plus ongoing help.</p></div>
-            <a class="link" href="#contact" data-contact="monday">Discuss monday.com</a>
-          </article>
-          <article class="svc-row">
-            <h3>Custom software</h3>
-            <div><span class="col-label">What you bring us</span><p>A job no off-the-shelf product fits: a client portal, a field app, a CRM shaped to your sales process.</p></div>
-            <div><span class="col-label">What you get back</span><p>Web apps, mobile apps, custom CRMs, websites and APIs, built to connect with the rest of your tools.</p></div>
-            <a class="link" href="#contact" data-contact="software">Discuss software</a>
-          </article>
-          <article class="svc-row">
-            <h3>Support after launch</h3>
-            <div><span class="col-label">What you bring us</span><p>Systems that need to keep working as your team, tools and processes change.</p></div>
-            <div><span class="col-label">What you get back</span><p>Monitoring, fixes and regular improvements from the people who built it.</p></div>
-            <a class="link" href="#contact" data-contact="support">Discuss support</a>
+          <article class="path">
+            <h3>Connect the systems</h3>
+            <p>Links between the tools you already use, with access limited to what each task needs.</p>
+            <ul><li>monday.com setup, automation and admin</li><li>Custom APIs and webhooks</li><li>MCP servers</li><li>CRM, inbox and calendar integrations</li></ul>
           </article>
         </div>
+        <p class="paths-note">Monitoring and ongoing improvement are available on every engagement.</p>
         <p class="small trademark">monday.com is a trademark of monday.com Ltd. Foundry Agent Labs is an independent service provider and is not affiliated with or endorsed by monday.com.</p>
       </div>
     </section>
-
-    <section class="band alt" id="who" aria-labelledby="who-title">
+    <section class="band" id="trust" aria-labelledby="trust-title">
       <div class="wrap">
         <div class="head">
-          <h2 id="who-title">Built for teams with busy operations</h2>
-          <p class="prose">If your team copies information between tools, chases follow-ups or repeats the same checks every day, there's usually a good first workflow to automate.</p>
+          <h2 id="trust-title">Human control and security</h2>
+          <p class="prose">How every system we build is set up, whatever it does.</p>
         </div>
-        <div class="who">
-          <div><h3>Real estate</h3><p>Lead intake, follow-ups, showings and transaction paperwork.</p></div>
-          <div><h3>Home care and health services</h3><p>Visit scheduling, intake, staff coordination and routine reports.</p></div>
-          <div><h3>Professional services</h3><p>Client onboarding, documents and project coordination.</p></div>
-          <div><h3>Operations teams</h3><p>Approvals, back-office routines and data entry across tools.</p></div>
-        </div>
+        <ul class="trust">
+          <li><h3>Limited access</h3><p>Agents and apps only get the tools and data their job needs.</p></li>
+          <li><h3>Credentials out of code</h3><p>Keys and passwords live in secure settings, never in the application code.</p></li>
+          <li><h3>A person approves</h3><p>Anything sensitive, uncertain or irreversible waits for a person.</p></li>
+          <li><h3>Every action recorded</h3><p>You can see what ran, who approved it and what changed.</p></li>
+          <li><h3>No ad trackers here</h3><p>This website uses no advertising cookies or tracking pixels. Read our <a href="/privacy.html">privacy policy</a>.</p></li>
+        </ul>
       </div>
     </section>
-
-    <section class="band" id="process" aria-labelledby="process-title">
-      <div class="wrap">
-        <div class="head">
-          <h2 id="process-title">How a project runs</h2>
-          <p class="prose">We get one useful version working before expanding. No six-month plan before anything runs.</p>
-        </div>
-        <ol class="steps">
-          <li><h3>Understand the work</h3><p>We map the people, repeated tasks, tools, handoffs and decisions involved today.</p></li>
-          <li><h3>Choose the right form</h3><p>An agent, a workflow, an integration, an app, or a mix. Whatever is simplest.</p></li>
-          <li><h3>Build and test</h3><p>We build a working version and test it on your real cases, including the awkward ones.</p></li>
-          <li><h3>Launch and improve</h3><p>We watch what runs, fix what breaks and adjust as your processes change.</p></li>
-        </ol>
-        <div class="principles">
-          <div><h3>A person stays in charge</h3><p>Anything sensitive, uncertain or irreversible waits for your approval.</p></div>
-          <div><h3>Access is limited</h3><p>Agents and apps only get the tools and data their job needs.</p></div>
-          <div><h3>Every action is recorded</h3><p>You can see what ran, who approved it and what changed.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band dark" id="aura" aria-labelledby="aura-title">
-      <div class="wrap aura">
-        <div>
-          <span class="badge">In development, not yet available</span>
-          <h2 id="aura-title">AURA OS, our own platform for accountable agents</h2>
-          <p class="prose">AURA OS applies the same rules we use in client work. A Commander sets the goal and limits, a Planner breaks it into tasks, an Executor runs them with approved tools, and a Review step checks the result and brings in a person for anything risky.</p>
-          <p style="margin-top:26px"><a class="btn signal" href="#contact" data-contact="aura-pilot">Ask about the pilot</a></p>
-          <p class="fine">AURA OS is a development-stage product and is not yet commercially available. Descriptions reflect product direction, not a claim that every capability is production-ready.</p>
-        </div>
-        <ol class="loop" aria-label="How AURA OS runs a task">
-          <li><b>Commander</b><span>Sets the goal, the limits and what success looks like.</span></li>
-          <li><b>Planner</b><span>Breaks the goal into tasks, tools and checks.</span></li>
-          <li><b>Executor</b><span>Runs each task with approved tools and logs every action.</span></li>
-          <li class="person"><b>Review</b><span>Verifies the result. A person approves anything risky.</span></li>
-          <li><b>Memory</b><span>Keeps what worked so the next run improves.</span></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="band" id="faq" aria-labelledby="faq-title">
+    <section class="band alt" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq">
         <div>
           <h2 id="faq-title">Questions</h2>
@@ -546,28 +577,31 @@
           <details><summary>Can you connect the tools we already use?</summary><p>Usually, through their APIs or webhooks. Where a tool has no suitable connection, we can build a custom API or MCP server.</p></details>
           <details><summary>Do you work with monday.com?</summary><p>Yes: board and workflow setup, automations, admin settings, permissions and ongoing support. We're an independent service provider, not affiliated with monday.com.</p></details>
           <details><summary>How is our data handled?</summary><p>Agents and integrations only get the access a task needs, credentials stay out of code, and sensitive actions can require approval. Our <a class="link" href="/privacy.html">privacy policy</a> covers information sent through this site.</p></details>
-          <details><summary>Is AURA OS available today?</summary><p>Not yet. It's in development. If you'd like to join an early pilot, mention it when you get in touch.</p></details>
+          <details><summary>Is the workflow assessment free?</summary><p>Yes, when you go ahead with the project. The assessment gives you a workflow map, a recommended first build, the systems involved, approval points and an initial scope.</p></details>
           <details><summary>What happens after launch?</summary><p>We monitor what we built, fix problems and keep improving it as your team and tools change.</p></details>
         </div>
       </div>
     </section>
 
-    <section class="band alt" id="contact" aria-labelledby="contact-title">
+    <section class="band" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact">
         <div>
-          <h2 id="contact-title">What should your team stop doing by hand?</h2>
-          <p class="prose">Tell us what happens today, which tools are involved and where it gets stuck. We reply within one business day.</p>
+          <h2 id="contact-title">Start with one workflow that costs your team time every week</h2>
+          <p class="prose">Tell us what happens today, which tools are involved and where it gets stuck. We'll map it with you and suggest the simplest useful first build. We reply within one business day.</p>
         </div>
         <div class="contact-box">
-          <a class="btn" href="#contact" data-contact>Describe your workflow</a>
+          <a class="btn" href="#contact" data-contact>Map your first workflow</a>
           <div class="email-row">
             <span class="email-text" id="email-text">founder@foundryagentlabs.com</span>
             <button type="button" class="copy-btn" data-copy="founder@foundryagentlabs.com" aria-live="polite">Copy</button>
           </div>
-          <p class="small">Based in Ontario, Canada. Read our <a href="/privacy.html">privacy policy</a>.</p>
+          <p class="small">Your information is used only to respond to your enquiry. No advertising cookies or tracking pixels. Read our <a href="/privacy.html">privacy policy</a>.</p>
         </div>
       </div>
     </section>
+    <aside class="wrap lab-note" aria-label="From the lab">
+      <p><strong>From the lab: AURA OS.</strong> Our development-stage research into accountable agent systems. Not commercially available. <a class="link" href="/aura-os.html">Read about AURA OS</a></p>
+    </aside>
   </main>
 
   <footer>
@@ -575,7 +609,7 @@
       <span>© <span id="year">2026</span> Foundry Agent Labs, Ontario, Canada</span>
       <nav aria-label="Footer">
         <a href="#services">Services</a>
-        <a href="#aura">AURA OS</a>
+        <a href="/aura-os.html">AURA OS</a>
         <a href="/privacy.html">Privacy</a>
         <a href="mailto:founder@foundryagentlabs.com">founder@foundryagentlabs.com</a>
       </nav>
@@ -586,8 +620,8 @@
     <div class="modal-box">
       <button type="button" class="modal-close" aria-label="Close" data-close>×</button>
       <div id="contact-form-wrap">
-        <h2 id="modal-title">Describe your workflow</h2>
-        <p class="lede">Your message goes straight to the founder. We reply within one business day.</p>
+        <h2 id="modal-title">Map your first workflow</h2>
+        <p class="lede">Tell us about one process your team repeats. Your message goes straight to the founder, and we reply within one business day.</p>
         <form id="contact-form" novalidate>
           <fieldset>
             <legend>What are you interested in?</legend>
@@ -613,7 +647,7 @@
           <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
           <div id="cf-turnstile"></div>
           <div class="form-actions">
-            <p class="small">We use your details only to reply to this enquiry. See our <a href="/privacy.html">privacy policy</a>.</p>
+            <p class="small">Your information is used only to respond to your enquiry. No advertising cookies or tracking pixels. See our <a href="/privacy.html">privacy policy</a>.</p>
             <button class="btn" type="submit">Send message</button>
           </div>
           <p class="form-msg" id="cf-msg" role="status" aria-live="polite"></p>
