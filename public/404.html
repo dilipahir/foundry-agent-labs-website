@@ -6,38 +6,40 @@
   <title>Page not found | Foundry Agent Labs</title>
   <meta name="description" content="This page does not exist.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#F4F0E8">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-:root{--ink:#25241f;--ink-2:#47443b;--muted:#746f62;--paper:#f4f0e8;--paper-2:#fffdf8;--orange:#f08a52;--orange-dark:#c95e2b;--line:rgba(37,36,31,.14);--display:"Instrument Serif",Georgia,serif;--body:"Inter",sans-serif}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:inherit}:focus-visible{outline:2px solid var(--orange-dark);outline-offset:3px}
-.container{width:min(calc(100% - 48px),780px);margin:0 auto}
-.top{border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:20px}
-.brand{display:inline-flex;align-items:center;gap:11px;font-weight:700;font-size:.94rem;letter-spacing:-.02em;text-decoration:none}
-.brand-mark{display:grid;width:35px;height:35px;place-items:center;border-radius:50%;background:var(--orange)}.brand-mark svg{width:19px;height:19px}
-.back{font-size:.85rem;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
-h1{font-family:var(--display);font-weight:400;font-size:clamp(3rem,8vw,5rem);line-height:.95;letter-spacing:-.04em;margin:70px 0 14px}
-h2{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:-.02em;line-height:1.1;margin:44px 0 10px}
-p,li{color:var(--ink-2)}.meta{color:var(--muted);font-size:.85rem}
-footer{margin-top:80px;padding:26px 0 46px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
-.button{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
-.button:hover{background:var(--orange);color:var(--ink)}
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700;800&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+  <style>:root{--ink:#1F2A33;--ink-2:#44515C;--muted:#5E6A74;--rule:#D9DDD8;--signal:#F2C230;--paper-2:#F3F4F1;--sans:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:3px solid #3E5C76;outline-offset:3px}
+.container{width:min(calc(100% - 48px),760px);margin:0 auto}
+.top{border-bottom:1px solid var(--rule)}.nav{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:20px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.06rem;letter-spacing:-.02em;text-decoration:none}
+.brand-mark{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--ink);color:#fff;font-weight:800;font-size:.95rem}
+.brand-mark::after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--signal);border:2px solid #fff}
+.back{font-size:.92rem;font-weight:700;text-decoration:none;background:linear-gradient(var(--signal),var(--signal)) 0 100%/100% 3px no-repeat;padding-bottom:2px}
+h1{font-size:clamp(2.4rem,6vw,3.6rem);font-weight:800;line-height:1.05;letter-spacing:-.035em;margin:64px 0 12px}
+h2{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:40px 0 8px}
+p,li{font-family:var(--serif);font-size:1.0625rem;line-height:1.65;color:var(--ink-2)}
+strong{font-family:var(--sans)}
+.meta{font-family:var(--sans);color:var(--muted);font-size:.9rem}
+footer{margin-top:80px;padding:26px 0 46px;border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem}
+.button{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;font-family:var(--sans);font-weight:700;text-decoration:none}
+.button:hover{background:#2E3D49}
 </style>
 </head>
 <body>
   <header class="top"><div class="container nav">
-    <a class="brand" href="/" aria-label="Foundry Agent Labs home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 18V6h12M6 12h8M6 18h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Foundry Agent Labs</a>
-    <a class="back" href="/">← Back to home</a>
+    <a class="brand" href="/" aria-label="Foundry Agent Labs home"><span class="brand-mark" aria-hidden="true">F</span>Foundry Agent Labs</a>
+    <a class="back" href="/">Back to home</a>
   </div></header>
   <main class="container">
-    <h1>This page took a different workflow.</h1>
+    <h1>This page doesn’t exist.</h1>
     <p>The page you were looking for doesn't exist or has moved.</p>
-    <p style="margin-top:28px"><a class="button" href="/">Back to home →</a></p>
+    <p style="margin-top:28px"><a class="button" href="/">Back to home</a></p>
   </main>
-  <footer><div class="container">© 2026 Foundry Agent Labs · Ontario, Canada · <a href="mailto:founder@foundryagentlabs.com">founder@foundryagentlabs.com</a></div></footer>
+  <footer><div class="container">© 2026 Foundry Agent Labs, Ontario, Canada. <a href="mailto:founder@foundryagentlabs.com">founder@foundryagentlabs.com</a></div></footer>
 </body>
 </html>
